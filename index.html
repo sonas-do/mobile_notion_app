@@ -11,7 +11,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Home" />
-  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png?v=4" />
+  <link rel="icon" href="icon.png?v=4" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -858,6 +859,273 @@
       transform: translate(-50%, -50%) scale(1.03);
     }
 
+
+    /* ---------- IDEAS GALLERY & REFS ---------- */
+    .ideas-search-wrap {
+      margin-bottom: 10px;
+    }
+
+    .ideas-search {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      outline: none;
+    }
+    .ideas-search:focus {
+      border-color: var(--ink);
+    }
+
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      align-items: start;
+    }
+
+    .idea-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s;
+    }
+    .idea-card:active {
+      background: #faf9f6;
+      border-color: var(--ink);
+    }
+
+    .idea-cover-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .idea-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .idea-card-body {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .idea-card-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .idea-card-snippet {
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .idea-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .idea-tag-pill {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      outline: none;
+      resize: vertical;
+      min-height: 96px;
+    }
+    .textarea:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .refs-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 8px 0;
+    }
+
+    .ref-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .ref-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .ref-del-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(23, 23, 23, 0.82);
+      color: #f4f3ef;
+      font-size: 13px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .ref-upload-btn {
+      width: 100%;
+      border: 1.5px dashed var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ref-upload-btn:active {
+      background: var(--surface-soft);
+    }
+    .ref-upload-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .tag-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sheet-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notion-link-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(10, 10, 10, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86dvh;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(23,23,23,0.85);
+      color: #f4f3ef;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
     /* ---------- STAGE 2/3 PLACEHOLDER ---------- */
     .stage-card {
       background: var(--surface);
@@ -1188,14 +1456,35 @@
     }
 
     .auth-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
       background: var(--ink);
+      color: #f4f3ef;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 22px;
+    }
+
+    .auth-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banner-logo-img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(244, 243, 239, 0.25);
+      display: block;
     }
 
     .auth-title {
@@ -1286,11 +1575,7 @@
   <div id="authOverlay" class="auth-overlay">
     <div class="auth-card">
       <div class="auth-logo">
-        <svg class="crow-svg" viewBox="0 0 64 64">
-          <path d="M12 46 L21 39 L29 29 L38 19 L43 16 L49 18 L57 21 L49 24 L46 28 L42 36 L34 43 L24 46 L15 50 Z"/>
-          <circle cx="43.5" cy="19.5" r="1.8" fill="#171717"/>
-          <rect x="20" y="49" width="32" height="2.4" rx="1"/>
-        </svg>
+        <img class="auth-logo-img" src="icon.png?v=4" alt="Home" data-try="0" onerror="handleIconFallback(this, true)" />
       </div>
       <h1 class="auth-title">Home · Notion</h1>
       <p class="auth-sub">Вход по пин-коду</p>
@@ -1330,11 +1615,7 @@
         <span id="bannerTitle" class="banner-title">СЕГОДНЯ</span>
         <span id="bannerSub" class="banner-sub">задачи и привычки</span>
       </div>
-      <svg class="crow-svg" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M12 46 L21 39 L29 29 L38 19 L43 16 L49 18 L57 21 L49 24 L46 28 L42 36 L34 43 L24 46 L15 50 Z"/>
-        <circle cx="43.5" cy="19.5" r="1.8" fill="#171717"/>
-        <rect x="20" y="49" width="32" height="2.4" rx="1"/>
-      </svg>
+      <img class="banner-logo-img" src="icon.png?v=4" alt="" data-try="0" onerror="handleIconFallback(this, false)" />
     </div>
 
     <!-- TAB: TODAY -->
@@ -1399,20 +1680,26 @@
       <div id="diaryThemesContainer" class="themes-grid hidden"></div>
     </section>
 
-    <!-- TAB: IDEAS (STAGE 2) -->
+    <!-- TAB: IDEAS (5 BASES + PHOTO REFS) -->
     <section id="tab-ideas" class="hidden">
-      <div class="stage-card">
-        <span class="stage-badge">Этап 2 · Скоро подключим</span>
-        <h3>Идеи и референсы</h3>
-        <p>Базы уже найдены в твоём Notion. На следующем шаге подключим все 5 вкладок и загрузку фото-рефов с телефона через Google Диск.</p>
-        <div class="db-chips">
-          <span class="db-chip">Брелки</span>
-          <span class="db-chip">Арты</span>
-          <span class="db-chip">Руками</span>
-          <span class="db-chip">аушки</span>
-          <span class="db-chip">футболки</span>
+      <div id="ideaCategoryChips" class="chips"></div>
+
+      <div class="section-row">
+        <h2 id="ideasSectionTitle" class="section-title">АРТЫ</h2>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="refreshIdeasBtn" class="icon-btn" type="button" title="Обновить базу">↻</button>
+          <button id="addIdeaBtn" class="btn-primary-sm" type="button">+ Идея</button>
         </div>
       </div>
+
+      <div id="ideaTagFilters" class="chips hidden"></div>
+
+      <div class="ideas-search-wrap">
+        <input id="ideasSearchInput" class="ideas-search" type="search" placeholder="Поиск по названию или описанию..." autocomplete="off" />
+      </div>
+
+      <div id="ideasGrid" class="ideas-grid"></div>
+      <div id="ideasEmpty" class="empty-state hidden"></div>
     </section>
 
     <!-- TAB: FINANCES (STAGE 3) -->
@@ -1530,6 +1817,64 @@
     </div>
   </div>
 
+  <!-- IDEA MODAL -->
+  <div id="ideaModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="ideaModalTitle" class="sheet-title">ИДЕЯ</h3>
+        <div class="sheet-head-actions">
+          <a id="imNotionLink" class="notion-link-btn hidden" href="#" target="_blank" rel="noopener">Notion ↗</a>
+          <button id="closeIdeaModalBtn" class="icon-btn" type="button">✕</button>
+        </div>
+      </div>
+
+      <div id="imCategoryWrap" class="field hidden">
+        <div class="field-label"><span>Раздел</span></div>
+        <select id="imCategory" class="select"></select>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Название идеи</span></div>
+        <input id="imTitle" class="input" type="text" placeholder="Например: брелок с вороном..." />
+      </div>
+
+      <div id="imTagsWrap" class="field hidden">
+        <div class="field-label"><span id="imTagsLabel">Теги</span></div>
+        <div id="imTagPicker" class="tag-picker"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <span>Заметки / описание</span>
+          <span id="imDetailsLoading" class="hidden" style="text-transform:none;font-weight:400;">Загрузка...</span>
+        </div>
+        <textarea id="imText" class="textarea" placeholder="Сюжет, детали, палитра, материалы, ссылки..."></textarea>
+      </div>
+
+      <div class="refs-box">
+        <div class="field-label" style="margin-bottom:4px;">
+          <span>Референсы (фото)</span>
+          <span id="imRefsCount">0</span>
+        </div>
+        <div id="imRefsGrid" class="refs-grid"></div>
+        <input id="imFileInput" type="file" accept="image/*" multiple class="hidden" />
+        <button id="imUploadBtn" class="ref-upload-btn" type="button">+ Добавить фото-реф</button>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="imDeleteBtn" class="btn-del hidden" type="button">Удалить</button>
+        <button id="imSaveBtn" class="btn-save" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightboxClose" class="lightbox-close" type="button">✕</button>
+    <img id="lightboxImg" src="" alt="Референс" />
+  </div>
+
   <!-- SETTINGS MODAL -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal-sheet">
@@ -1556,6 +1901,22 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    function handleIconFallback(img, showStar) {
+      const variants = ['icon.jpg?v=4', 'icon.jpeg?v=4', 'icon.webp?v=4', 'icon.PNG?v=4', 'icon.JPG?v=4'];
+      const step = parseInt(img.dataset.try || '0', 10);
+      if (step < variants.length) {
+        img.dataset.try = String(step + 1);
+        img.src = variants[step];
+      } else {
+        img.onerror = null;
+        if (showStar && img.parentElement) {
+          img.parentElement.textContent = '✦';
+        } else {
+          img.style.display = 'none';
+        }
+      }
+    }
+
     // При желании можно вписать ссылку на /exec сюда, но проще ввести её один раз прямо на экране входа:
     const DEFAULT_API_URL = '';
 
@@ -1589,8 +1950,33 @@
       motivation: localStorage.getItem('nc_motivation_v1') || '✦ вопреки всему · ты самая-самая крутая умничка',
       modalTaskId: null,
       modalSubtasks: [],
-      isSyncing: false
+      isSyncing: false,
+      // Ideas (Stage 2)
+      ideaCategory: 'arts',
+      ideaTagFilter: '',
+      ideaSearch: '',
+      ideasByCat: {},       // { arts: [...], keychains: [...], ... }
+      ideaTagMeta: {},      // { arts: { name, type, options } | null }
+      ideaPreviews: {},     // { [pageId]: { thumb, snippet } }
+      ideaDetailsCache: {}, // { [pageId]: { text, editableTextIds, images } }
+      ideaLoadingCat: {},
+      ideaErrors: {},
+      modalIdeaId: null,
+      modalIdeaCat: 'arts',
+      modalIdeaOrigText: '',
+      modalIdeaOldTextIds: [],
+      modalIdeaTags: [],
+      modalIdeaImages: [],  // existing: { id, url }, pending (new idea): { pending: true, url, base64, mimeType, name }
+      isUploadingRef: false
     };
+
+    const IDEA_CATEGORIES = [
+      { id: 'keychains', label: 'Брелки' },
+      { id: 'arts',      label: 'Арты' },
+      { id: 'handmade',  label: 'Руками' },
+      { id: 'au',        label: 'аушки' },
+      { id: 'tshirts',   label: 'футболки' }
+    ];
 
     // ---------- DATE HELPERS ----------
     function pad2(n) { return n < 10 ? '0' + n : '' + n; }
@@ -1688,14 +2074,34 @@
       } catch (e) {}
     }
 
+    function saveIdeasCache() {
+      try {
+        localStorage.setItem('nc_ideas_cache_v1', JSON.stringify({
+          ideasByCat: state.ideasByCat,
+          ideaTagMeta: state.ideaTagMeta,
+          ideaPreviews: state.ideaPreviews
+        }));
+      } catch (e) {}
+    }
+
     function loadCache() {
       try {
         const raw = localStorage.getItem('nc_cache_v1');
-        if (!raw) return;
-        const c = JSON.parse(raw);
-        if (Array.isArray(c.tasks)) state.tasks = c.tasks;
-        if (Array.isArray(c.types) && c.types.length) state.types = c.types;
-        if (Array.isArray(c.habits)) state.habits = c.habits;
+        if (raw) {
+          const c = JSON.parse(raw);
+          if (Array.isArray(c.tasks)) state.tasks = c.tasks;
+          if (Array.isArray(c.types) && c.types.length) state.types = c.types;
+          if (Array.isArray(c.habits)) state.habits = c.habits;
+        }
+      } catch (e) {}
+      try {
+        const rawI = localStorage.getItem('nc_ideas_cache_v1');
+        if (rawI) {
+          const ci = JSON.parse(rawI);
+          if (ci.ideasByCat) state.ideasByCat = ci.ideasByCat;
+          if (ci.ideaTagMeta) state.ideaTagMeta = ci.ideaTagMeta;
+          if (ci.ideaPreviews) state.ideaPreviews = ci.ideaPreviews;
+        }
       } catch (e) {}
     }
 
@@ -1837,6 +2243,12 @@
       document.getElementById('bannerTitle').textContent = TAB_META[tab].title;
       document.getElementById('bannerSub').textContent = TAB_META[tab].sub;
       if (tab === 'week') renderWeekTab();
+      if (tab === 'ideas') {
+        renderIdeasTab();
+        if (!state.ideasByCat[state.ideaCategory]) {
+          loadIdeasCategory(state.ideaCategory, true);
+        }
+      }
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1899,7 +2311,10 @@
       }
     });
 
-    document.getElementById('syncBtn').addEventListener('click', () => syncDashboard(false));
+    document.getElementById('syncBtn').addEventListener('click', () => {
+      if (state.tab === 'ideas') loadIdeasCategory(state.ideaCategory, false);
+      else syncDashboard(false);
+    });
 
     // Settings modal
     document.getElementById('settingsBtn').addEventListener('click', () => {
@@ -2826,6 +3241,681 @@
 
     document.getElementById('addTaskMainBtn').addEventListener('click', () => openTaskModal(null));
     document.getElementById('addTaskWeekBtn').addEventListener('click', () => openTaskModal(null));
+
+
+    // ---------- IDEAS TAB (5 BASES + PHOTO REFS) ----------
+
+    function getCategoryLabel(catId) {
+      const found = IDEA_CATEGORIES.find(c => c.id === catId);
+      return found ? found.label : catId;
+    }
+
+    async function loadIdeasCategory(catId, silent) {
+      if (state.ideaLoadingCat[catId]) return;
+      state.ideaLoadingCat[catId] = true;
+      state.ideaErrors[catId] = '';
+      setSyncStatus('syncing', 'Идеи...');
+      renderIdeasTab();
+
+      try {
+        const data = await apiCall({ action: 'getIdeas', category: catId });
+        state.ideasByCat[catId] = data.items || [];
+        state.ideaTagMeta[catId] = data.tagMeta || null;
+        saveIdeasCache();
+        setSyncStatus('', 'Notion');
+        if (!silent) showToast(getCategoryLabel(catId) + ': обновлено');
+        renderIdeasTab();
+        fetchMissingPreviews(catId);
+      } catch (err) {
+        state.ideaErrors[catId] = err.message;
+        setSyncStatus('error', 'Ошибка');
+        if (err.message === 'INVALID_PIN') {
+          showAuthScreen('Неверный пин-код');
+        } else if (!silent) {
+          showToast(err.message);
+        }
+      } finally {
+        state.ideaLoadingCat[catId] = false;
+        renderIdeasTab();
+      }
+    }
+
+    async function fetchMissingPreviews(catId) {
+      const list = state.ideasByCat[catId] || [];
+      const need = list
+        .filter(item => {
+          const cached = state.ideaPreviews[item.id];
+          // Fetch if no cover AND not cached yet (or if snippet missing)
+          return !cached;
+        })
+        .slice(0, 16)
+        .map(item => item.id);
+
+      if (need.length === 0) return;
+
+      for (let i = 0; i < need.length; i += 8) {
+        const chunk = need.slice(i, i + 8);
+        try {
+          const map = await apiCall({ action: 'getIdeaPreviews', pageIds: chunk });
+          Object.keys(map || {}).forEach(pid => {
+            state.ideaPreviews[pid] = map[pid];
+          });
+          saveIdeasCache();
+          if (state.tab === 'ideas' && state.ideaCategory === catId) {
+            renderIdeasGridOnly();
+          }
+        } catch (e) {
+          break;
+        }
+      }
+    }
+
+    function renderIdeasTab() {
+      const catId = state.ideaCategory;
+      const chipsEl = document.getElementById('ideaCategoryChips');
+      chipsEl.innerHTML = '';
+
+      IDEA_CATEGORIES.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (c.id === catId ? ' active' : '');
+        const items = state.ideasByCat[c.id];
+        const cntHtml = Array.isArray(items) ? '<span class="cnt">' + items.length + '</span>' : '';
+        btn.innerHTML = c.label + cntHtml;
+        btn.addEventListener('click', () => {
+          state.ideaCategory = c.id;
+          state.ideaTagFilter = '';
+          renderIdeasTab();
+          if (!state.ideasByCat[c.id]) {
+            loadIdeasCategory(c.id, true);
+          } else {
+            fetchMissingPreviews(c.id);
+          }
+        });
+        chipsEl.appendChild(btn);
+      });
+
+      document.getElementById('ideasSectionTitle').textContent = getCategoryLabel(catId).toUpperCase();
+
+      // Optional tag filter bar
+      const tagMeta = state.ideaTagMeta[catId];
+      const tagWrap = document.getElementById('ideaTagFilters');
+      if (tagMeta && Array.isArray(tagMeta.options) && tagMeta.options.length > 0) {
+        tagWrap.classList.remove('hidden');
+        tagWrap.innerHTML = '';
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'chip' + (state.ideaTagFilter === '' ? ' active' : '');
+        allBtn.textContent = 'Все';
+        allBtn.addEventListener('click', () => {
+          state.ideaTagFilter = '';
+          renderIdeasTab();
+        });
+        tagWrap.appendChild(allBtn);
+
+        tagMeta.options.forEach(opt => {
+          const tb = document.createElement('button');
+          tb.type = 'button';
+          tb.className = 'chip' + (state.ideaTagFilter === opt ? ' active' : '');
+          tb.textContent = opt;
+          tb.addEventListener('click', () => {
+            state.ideaTagFilter = (state.ideaTagFilter === opt) ? '' : opt;
+            renderIdeasTab();
+          });
+          tagWrap.appendChild(tb);
+        });
+      } else {
+        tagWrap.classList.add('hidden');
+        tagWrap.innerHTML = '';
+      }
+
+      renderIdeasGridOnly();
+    }
+
+    function renderIdeasGridOnly() {
+      const catId = state.ideaCategory;
+      const grid = document.getElementById('ideasGrid');
+      const emptyEl = document.getElementById('ideasEmpty');
+      grid.innerHTML = '';
+
+      const err = state.ideaErrors[catId];
+      const items = state.ideasByCat[catId];
+
+      if (err && (!items || items.length === 0)) {
+        emptyEl.classList.remove('hidden');
+        if (err.indexOf('404') !== -1 || err.indexOf('Could not find') !== -1) {
+          emptyEl.innerHTML =
+            '<strong>Нет доступа к базе «' + getCategoryLabel(catId) + '»</strong><br/><br/>' +
+            'Открой эту базу в Notion → нажми <code>•••</code> → <b>Connections</b> → добавь свою интеграцию, а затем нажми <b>↻</b> выше.';
+        } else {
+          emptyEl.textContent = 'Ошибка загрузки: ' + err;
+        }
+        return;
+      }
+
+      if (!items) {
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = state.ideaLoadingCat[catId] ? 'Загрузка идей из Notion...' : 'Нажми ↻ чтобы загрузить идеи';
+        return;
+      }
+
+      const q = (state.ideaSearch || '').trim().toLowerCase();
+      const filtered = items.filter(item => {
+        if (state.ideaTagFilter && (item.tags || []).indexOf(state.ideaTagFilter) === -1) {
+          return false;
+        }
+        if (q) {
+          const prev = state.ideaPreviews[item.id] || {};
+          const hay = (item.title + ' ' + (prev.snippet || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = items.length === 0
+          ? 'В этом разделе пока пусто — нажми «+ Идея» ✦'
+          : 'По фильтру ничего не найдено';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const prev = state.ideaPreviews[item.id] || {};
+        const thumbUrl = item.cover || prev.thumb || '';
+        const snippet = prev.snippet || item.snippet || '';
+
+        const card = document.createElement('div');
+        card.className = 'idea-card';
+
+        if (thumbUrl) {
+          const cWrap = document.createElement('div');
+          cWrap.className = 'idea-cover-wrap';
+          const img = document.createElement('img');
+          img.className = 'idea-cover';
+          img.src = thumbUrl;
+          img.alt = item.title;
+          img.loading = 'lazy';
+          img.onerror = () => { cWrap.style.display = 'none'; };
+          cWrap.appendChild(img);
+          card.appendChild(cWrap);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'idea-card-body';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'idea-card-title';
+        titleEl.textContent = item.title;
+        body.appendChild(titleEl);
+
+        if (snippet) {
+          const snEl = document.createElement('div');
+          snEl.className = 'idea-card-snippet';
+          snEl.textContent = snippet;
+          body.appendChild(snEl);
+        }
+
+        if (Array.isArray(item.tags) && item.tags.length > 0) {
+          const tRow = document.createElement('div');
+          tRow.className = 'idea-tags';
+          item.tags.slice(0, 3).forEach(tg => {
+            const p = document.createElement('span');
+            p.className = 'idea-tag-pill';
+            p.textContent = tg;
+            tRow.appendChild(p);
+          });
+          body.appendChild(tRow);
+        }
+
+        card.appendChild(body);
+        card.addEventListener('click', () => openIdeaModal(item));
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('refreshIdeasBtn').addEventListener('click', () => {
+      loadIdeasCategory(state.ideaCategory, false);
+    });
+
+    document.getElementById('ideasSearchInput').addEventListener('input', (e) => {
+      state.ideaSearch = e.target.value;
+      renderIdeasGridOnly();
+    });
+
+    document.getElementById('addIdeaBtn').addEventListener('click', () => {
+      openIdeaModal(null);
+    });
+
+    // ---------- IDEA MODAL & PHOTO COMPRESSION ----------
+
+    function populateIdeaCategorySelect(selectedCat) {
+      const sel = document.getElementById('imCategory');
+      sel.innerHTML = '';
+      IDEA_CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.label;
+        sel.appendChild(opt);
+      });
+      sel.value = selectedCat;
+    }
+
+    function renderIdeaModalTags() {
+      const tagMeta = state.ideaTagMeta[state.modalIdeaCat];
+      const wrap = document.getElementById('imTagsWrap');
+      const picker = document.getElementById('imTagPicker');
+
+      if (!tagMeta || !Array.isArray(tagMeta.options) || tagMeta.options.length === 0) {
+        wrap.classList.add('hidden');
+        picker.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      document.getElementById('imTagsLabel').textContent = tagMeta.name;
+      picker.innerHTML = '';
+
+      tagMeta.options.forEach(opt => {
+        const active = state.modalIdeaTags.indexOf(opt) !== -1;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (active ? ' active' : '');
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          if (tagMeta.type === 'multi_select') {
+            const idx = state.modalIdeaTags.indexOf(opt);
+            if (idx === -1) state.modalIdeaTags.push(opt);
+            else state.modalIdeaTags.splice(idx, 1);
+          } else {
+            state.modalIdeaTags = active ? [] : [opt];
+          }
+          renderIdeaModalTags();
+        });
+        picker.appendChild(btn);
+      });
+    }
+
+    function renderIdeaModalRefs() {
+      const grid = document.getElementById('imRefsGrid');
+      const cnt = document.getElementById('imRefsCount');
+      grid.innerHTML = '';
+      cnt.textContent = String(state.modalIdeaImages.length);
+
+      state.modalIdeaImages.forEach((imgObj, idx) => {
+        const cell = document.createElement('div');
+        cell.className = 'ref-item';
+
+        const im = document.createElement('img');
+        im.src = imgObj.url;
+        im.alt = 'Реф';
+        im.addEventListener('click', () => openLightbox(imgObj.url));
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'ref-del-btn';
+        del.textContent = '×';
+        del.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          await handleDeleteIdeaImage(idx);
+        });
+
+        cell.appendChild(im);
+        cell.appendChild(del);
+        grid.appendChild(cell);
+      });
+    }
+
+    async function openIdeaModal(idea) {
+      const isEdit = Boolean(idea);
+      state.modalIdeaId = isEdit ? idea.id : null;
+      state.modalIdeaCat = isEdit ? (idea.category || state.ideaCategory) : state.ideaCategory;
+      state.modalIdeaTags = isEdit ? (idea.tags || []).slice() : [];
+      state.modalIdeaOrigText = '';
+      state.modalIdeaOldTextIds = [];
+      state.modalIdeaImages = [];
+
+      document.getElementById('ideaModalTitle').textContent = isEdit ? 'ИДЕЯ' : 'НОВАЯ ИДЕЯ';
+      document.getElementById('imCategoryWrap').classList.toggle('hidden', isEdit);
+      populateIdeaCategorySelect(state.modalIdeaCat);
+
+      document.getElementById('imTitle').value = isEdit ? idea.title : '';
+      document.getElementById('imText').value = '';
+      document.getElementById('imDeleteBtn').classList.toggle('hidden', !isEdit);
+
+      const nLink = document.getElementById('imNotionLink');
+      if (isEdit && idea.url) {
+        nLink.href = idea.url;
+        nLink.classList.remove('hidden');
+      } else {
+        nLink.classList.add('hidden');
+      }
+
+      renderIdeaModalTags();
+      renderIdeaModalRefs();
+      document.getElementById('ideaModal').classList.add('open');
+
+      if (isEdit) {
+        const cached = state.ideaDetailsCache[idea.id];
+        if (cached) {
+          state.modalIdeaOrigText = cached.text || '';
+          state.modalIdeaOldTextIds = (cached.editableTextIds || []).slice();
+          state.modalIdeaImages = (cached.images || []).slice();
+          document.getElementById('imText').value = state.modalIdeaOrigText;
+          renderIdeaModalRefs();
+        }
+
+        document.getElementById('imDetailsLoading').classList.remove('hidden');
+        try {
+          const det = await apiCall({ action: 'getIdeaDetails', pageId: idea.id });
+          if (state.modalIdeaId === idea.id) {
+            state.ideaDetailsCache[idea.id] = det;
+            state.modalIdeaOrigText = det.text || '';
+            state.modalIdeaOldTextIds = (det.editableTextIds || []).slice();
+            state.modalIdeaImages = (det.images || []).slice();
+            document.getElementById('imText').value = state.modalIdeaOrigText;
+            renderIdeaModalRefs();
+
+            // Sync fresh thumbnail & snippet back to card preview
+            const firstImg = (det.images && det.images.length > 0) ? det.images[0].url : '';
+            const cleanSn = (det.text || '').trim().replace(/\s+/g, ' ');
+            state.ideaPreviews[idea.id] = {
+              thumb: firstImg,
+              snippet: cleanSn.length > 110 ? cleanSn.slice(0, 110) + '…' : cleanSn
+            };
+            saveIdeasCache();
+            renderIdeasGridOnly();
+          }
+        } catch (err) {
+          showToast('Детали идеи: ' + err.message);
+        } finally {
+          document.getElementById('imDetailsLoading').classList.add('hidden');
+        }
+      } else {
+        document.getElementById('imDetailsLoading').classList.add('hidden');
+        setTimeout(() => document.getElementById('imTitle').focus(), 120);
+      }
+    }
+
+    document.getElementById('imCategory').addEventListener('change', (e) => {
+      state.modalIdeaCat = e.target.value;
+      state.modalIdeaTags = [];
+      renderIdeaModalTags();
+    });
+
+    function closeIdeaModal() {
+      document.getElementById('ideaModal').classList.remove('open');
+      state.modalIdeaId = null;
+    }
+
+    document.getElementById('closeIdeaModalBtn').addEventListener('click', closeIdeaModal);
+    document.getElementById('ideaModal').addEventListener('click', (e) => {
+      if (e.target.id === 'ideaModal') closeIdeaModal();
+    });
+
+    // Lightbox
+    function openLightbox(url) {
+      document.getElementById('lightboxImg').src = url;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightboxImg').src = '';
+    }
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+
+    // Compress image on client (max 1400px, JPEG 0.82) for fast Google Drive upload
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Не удалось прочитать файл'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Формат изображения не поддерживается'));
+          img.onload = () => {
+            const maxDim = 1400;
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            const safeBaseName = (file.name || 'ref').replace(/\.[^.]+$/, '') + '.jpg';
+            resolve({
+              name: safeBaseName,
+              mimeType: 'image/jpeg',
+              dataUrl: dataUrl,
+              base64: dataUrl.split(',')[1]
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('imUploadBtn').addEventListener('click', () => {
+      if (state.isUploadingRef) return;
+      document.getElementById('imFileInput').value = '';
+      document.getElementById('imFileInput').click();
+    });
+
+    document.getElementById('imFileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const btn = document.getElementById('imUploadBtn');
+      state.isUploadingRef = true;
+      btn.disabled = true;
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          btn.textContent = 'Обрабатываю ' + (i + 1) + '/' + files.length + '...';
+          const comp = await compressImageFile(files[i]);
+
+          if (state.modalIdeaId) {
+            btn.textContent = 'Загружаю на Диск ' + (i + 1) + '/' + files.length + '...';
+            const shouldSetCover = state.modalIdeaImages.length === 0;
+            const uploaded = await apiCall({
+              action: 'uploadIdeaImage',
+              pageId: state.modalIdeaId,
+              name: comp.name,
+              mimeType: comp.mimeType,
+              base64: comp.base64,
+              setCover: shouldSetCover
+            });
+            state.modalIdeaImages.push({ id: uploaded.id, url: uploaded.url });
+            renderIdeaModalRefs();
+
+            // Update cached cover/thumb
+            const list = state.ideasByCat[state.modalIdeaCat] || [];
+            const cardObj = list.find(x => x.id === state.modalIdeaId);
+            if (cardObj && !cardObj.cover) cardObj.cover = uploaded.url;
+            if (!state.ideaPreviews[state.modalIdeaId]) state.ideaPreviews[state.modalIdeaId] = { thumb: uploaded.url, snippet: '' };
+            else if (!state.ideaPreviews[state.modalIdeaId].thumb) state.ideaPreviews[state.modalIdeaId].thumb = uploaded.url;
+            if (state.ideaDetailsCache[state.modalIdeaId]) {
+              state.ideaDetailsCache[state.modalIdeaId].images = state.modalIdeaImages.slice();
+            }
+            saveIdeasCache();
+            renderIdeasGridOnly();
+          } else {
+            state.modalIdeaImages.push({
+              pending: true,
+              url: comp.dataUrl,
+              base64: comp.base64,
+              mimeType: comp.mimeType,
+              name: comp.name
+            });
+            renderIdeaModalRefs();
+          }
+        }
+        if (state.modalIdeaId) showToast('Реф добавлен в Notion ✦');
+      } catch (err) {
+        showToast('Ошибка фото: ' + err.message);
+      } finally {
+        state.isUploadingRef = false;
+        btn.disabled = false;
+        btn.textContent = '+ Добавить фото-реф';
+      }
+    });
+
+    async function handleDeleteIdeaImage(idx) {
+      const target = state.modalIdeaImages[idx];
+      if (!target) return;
+
+      if (target.pending || !state.modalIdeaId) {
+        state.modalIdeaImages.splice(idx, 1);
+        renderIdeaModalRefs();
+        return;
+      }
+
+      if (!confirm('Удалить этот референс из карточки Notion?')) return;
+      state.modalIdeaImages.splice(idx, 1);
+      renderIdeaModalRefs();
+
+      const nextCover = state.modalIdeaImages.length > 0 ? state.modalIdeaImages[0].url : '';
+      try {
+        await apiCall({
+          action: 'deleteIdeaImage',
+          blockId: target.id,
+          pageId: state.modalIdeaId,
+          updateCover: idx === 0,
+          nextCoverUrl: nextCover
+        });
+        const list = state.ideasByCat[state.modalIdeaCat] || [];
+        const cardObj = list.find(x => x.id === state.modalIdeaId);
+        if (cardObj && idx === 0) cardObj.cover = nextCover;
+        if (state.ideaPreviews[state.modalIdeaId]) {
+          state.ideaPreviews[state.modalIdeaId].thumb = nextCover;
+        }
+        if (state.ideaDetailsCache[state.modalIdeaId]) {
+          state.ideaDetailsCache[state.modalIdeaId].images = state.modalIdeaImages.slice();
+        }
+        saveIdeasCache();
+        renderIdeasGridOnly();
+        showToast('Референс удалён');
+      } catch (err) {
+        state.modalIdeaImages.splice(idx, 0, target);
+        renderIdeaModalRefs();
+        showToast('Не удалилось: ' + err.message);
+      }
+    }
+
+    document.getElementById('imSaveBtn').addEventListener('click', async () => {
+      const title = document.getElementById('imTitle').value.trim();
+      if (!title) { showToast('Введи название идеи'); return; }
+
+      const text = document.getElementById('imText').value;
+      const cat = state.modalIdeaCat;
+      const saveBtn = document.getElementById('imSaveBtn');
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = state.modalIdeaImages.some(x => x.pending) ? 'Загружаю фото...' : 'Сохраняю...';
+
+      try {
+        if (state.modalIdeaId) {
+          const textChanged = text.trim() !== (state.modalIdeaOrigText || '').trim();
+          await apiCall({
+            action: 'updateIdea',
+            pageId: state.modalIdeaId,
+            category: cat,
+            title: title,
+            tags: state.modalIdeaTags,
+            text: text,
+            textChanged: textChanged,
+            oldTextBlockIds: state.modalIdeaOldTextIds
+          });
+
+          const list = state.ideasByCat[cat] || [];
+          const cardObj = list.find(x => x.id === state.modalIdeaId);
+          if (cardObj) {
+            cardObj.title = title;
+            cardObj.tags = state.modalIdeaTags.slice();
+          }
+          const cleanSn = text.trim().replace(/\s+/g, ' ');
+          const prevThumb = (state.ideaPreviews[state.modalIdeaId] && state.ideaPreviews[state.modalIdeaId].thumb) || (cardObj ? cardObj.cover : '');
+          state.ideaPreviews[state.modalIdeaId] = {
+            thumb: prevThumb,
+            snippet: cleanSn.length > 110 ? cleanSn.slice(0, 110) + '…' : cleanSn
+          };
+          delete state.ideaDetailsCache[state.modalIdeaId];
+          saveIdeasCache();
+          closeIdeaModal();
+          renderIdeasTab();
+          showToast('Идея сохранена в Notion');
+        } else {
+          const pendingImgs = state.modalIdeaImages
+            .filter(x => x.pending)
+            .map(x => ({ name: x.name, mimeType: x.mimeType, base64: x.base64 }));
+
+          const created = await apiCall({
+            action: 'createIdea',
+            category: cat,
+            title: title,
+            tags: state.modalIdeaTags,
+            text: text,
+            images: pendingImgs
+          });
+
+          if (!state.ideasByCat[cat]) state.ideasByCat[cat] = [];
+          state.ideasByCat[cat].unshift(created);
+          state.ideaPreviews[created.id] = {
+            thumb: created.cover || '',
+            snippet: created.snippet || ''
+          };
+          state.ideaCategory = cat;
+          saveIdeasCache();
+          closeIdeaModal();
+          renderIdeasTab();
+          showToast('Идея добавлена в Notion ✦');
+        }
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Сохранить';
+      }
+    });
+
+    document.getElementById('imDeleteBtn').addEventListener('click', async () => {
+      if (!state.modalIdeaId) return;
+      if (!confirm('Удалить (архивировать) эту идею в Notion?')) return;
+      const id = state.modalIdeaId;
+      const cat = state.modalIdeaCat;
+      try {
+        await apiCall({ action: 'deleteIdea', id: id });
+        if (state.ideasByCat[cat]) {
+          state.ideasByCat[cat] = state.ideasByCat[cat].filter(x => x.id !== id);
+        }
+        delete state.ideaPreviews[id];
+        delete state.ideaDetailsCache[id];
+        saveIdeasCache();
+        closeIdeaModal();
+        renderIdeasTab();
+        showToast('Идея удалена из Notion');
+      } catch (err) {
+        showToast('Ошибка удаления: ' + err.message);
+      }
+    });
 
     // ---------- BOOT ----------
     function init() {
