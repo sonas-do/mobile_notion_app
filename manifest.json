@@ -1,0 +1,18 @@
+{
+  "name": "Home · Notion",
+  "short_name": "Home",
+  "description": "Мобильный компаньон для Notion: задачи, дневник и привычки",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f3ef",
+  "theme_color": "#f4f3ef",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
