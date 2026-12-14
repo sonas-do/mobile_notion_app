@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Home" />
-  <link rel="apple-touch-icon" href="icon.png?v=4" />
-  <link rel="icon" href="icon.png?v=4" />
+  <link rel="apple-touch-icon" href="icon.png?v=5" />
+  <link rel="icon" href="icon.png?v=5" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1126,6 +1126,330 @@
       cursor: pointer;
     }
 
+
+    /* ---------- FINANCES (STAGE 3) ---------- */
+    .fin-summary {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 11px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .fin-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .fin-stat-lbl {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .fin-stat-val {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fin-stat-val.pos { color: #1b5e36; }
+    .fin-stat-val.neg { color: var(--danger); }
+
+    .fin-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .btn-fin-inc {
+      background: var(--ink);
+      color: #f4f3ef;
+      border: 1px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-fin-exp {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fin-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .fin-card:active { background: #faf9f6; }
+
+    .fin-card-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fin-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .fin-card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .fin-amount {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .fin-amount.inc { color: #1b5e36; }
+    .fin-amount.exp { color: var(--ink); }
+
+    .paid-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .paid-pill.paid {
+      background: var(--ink);
+      color: #f4f3ef;
+      border-color: var(--ink);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ink);
+      margin: 0;
+    }
+
+    /* ---------- MORE TAB (CINEMA, BOOKS, INFO) ---------- */
+    .segmented-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 12px;
+      gap: 3px;
+    }
+
+    .media-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      cursor: pointer;
+    }
+    .media-card:active { background: #faf9f6; }
+
+    .media-poster {
+      width: 64px;
+      min-width: 64px;
+      height: 92px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .media-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .media-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .media-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .media-rate {
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .media-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-prog-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .step-btn {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .step-btn:active {
+      background: var(--ink);
+      color: #f4f3ef;
+      border-color: var(--ink);
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+    .info-card:active { background: #faf9f6; }
+
+    .info-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .info-links-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .info-url-chip {
+      display: block;
+      font-size: 11px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 9px;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    .poster-preview-thumb {
+      width: 48px;
+      height: 68px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
     /* ---------- STAGE 2/3 PLACEHOLDER ---------- */
     .stage-card {
       background: var(--surface);
@@ -1575,7 +1899,7 @@
   <div id="authOverlay" class="auth-overlay">
     <div class="auth-card">
       <div class="auth-logo">
-        <img class="auth-logo-img" src="icon.png?v=4" alt="Home" data-try="0" onerror="handleIconFallback(this, true)" />
+        <img class="auth-logo-img" src="icon.png?v=5" alt="Home" data-try="0" onerror="handleIconFallback(this, true)" />
       </div>
       <h1 class="auth-title">Home · Notion</h1>
       <p class="auth-sub">Вход по пин-коду</p>
@@ -1615,7 +1939,7 @@
         <span id="bannerTitle" class="banner-title">СЕГОДНЯ</span>
         <span id="bannerSub" class="banner-sub">задачи и привычки</span>
       </div>
-      <img class="banner-logo-img" src="icon.png?v=4" alt="" data-try="0" onerror="handleIconFallback(this, false)" />
+      <img class="banner-logo-img" src="icon.png?v=5" alt="" data-try="0" onerror="handleIconFallback(this, false)" />
     </div>
 
     <!-- TAB: TODAY -->
@@ -1702,32 +2026,89 @@
       <div id="ideasEmpty" class="empty-state hidden"></div>
     </section>
 
-    <!-- TAB: FINANCES (STAGE 3) -->
+    <!-- TAB: FINANCES -->
     <section id="tab-finances" class="hidden">
-      <div class="stage-card">
-        <span class="stage-badge">Этап 3 · Скоро подключим</span>
-        <h3>Финансы</h3>
-        <p>Подключим быстрое добавление доходов и расходов с автоматической привязкой к текущему месяцу и году.</p>
-        <div class="db-chips">
-          <span class="db-chip">Доходы</span>
-          <span class="db-chip">Расход</span>
-          <span class="db-chip">месяцы</span>
-          <span class="db-chip">Year</span>
+      <div id="finMonthChips" class="chips"></div>
+
+      <div class="fin-summary">
+        <div class="fin-stat">
+          <span class="fin-stat-lbl">Доход</span>
+          <span id="finSumInc" class="fin-stat-val pos">+0 ₽</span>
+        </div>
+        <div class="fin-stat">
+          <span class="fin-stat-lbl">Расход</span>
+          <span id="finSumExp" class="fin-stat-val neg">-0 ₽</span>
+        </div>
+        <div class="fin-stat">
+          <span class="fin-stat-lbl">Прибыль</span>
+          <span id="finSumNet" class="fin-stat-val">0 ₽</span>
         </div>
       </div>
+
+      <div class="fin-actions">
+        <button id="addIncomeBtn" class="btn-fin-inc" type="button">+ Доход</button>
+        <button id="addExpenseBtn" class="btn-fin-exp" type="button">− Расход</button>
+        <button id="refreshFinBtn" class="icon-btn" style="width:38px;height:38px;border-radius:10px;" type="button" title="Обновить финансы">↻</button>
+      </div>
+
+      <div id="finFilterChips" class="chips"></div>
+      <div id="finList" class="fin-list"></div>
+      <div id="finEmpty" class="empty-state hidden"></div>
     </section>
 
-    <!-- TAB: MORE (STAGE 3) -->
+    <!-- TAB: MORE (CINEMA + BOOKS + INFO) -->
     <section id="tab-more" class="hidden">
-      <div class="stage-card">
-        <span class="stage-badge">Этап 3 · Скоро подключим</span>
-        <h3>Досуг и Инфа</h3>
-        <p>Кинотека с таймкодами, чтение и быстрые папки со ссылками — подключим сразу после Идей и Финансов.</p>
-        <div class="db-chips">
-          <span class="db-chip">кинотека</span>
-          <span class="db-chip">Library</span>
-          <span class="db-chip">инфа</span>
+      <div class="segmented-3">
+        <button id="moreSubCinema" class="seg-btn active" type="button">Кинотека</button>
+        <button id="moreSubBooks" class="seg-btn" type="button">Чтение</button>
+        <button id="moreSubInfo" class="seg-btn" type="button">Инфа</button>
+      </div>
+
+      <!-- SUB: CINEMA -->
+      <div id="moreCinemaPanel">
+        <div class="section-row">
+          <h2 class="section-title">КИНОТЕКА</h2>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button id="refreshCinemaBtn" class="icon-btn" type="button" title="Обновить">↻</button>
+            <button id="addCinemaBtn" class="btn-primary-sm" type="button">+ Добавить</button>
+          </div>
         </div>
+        <div id="cinemaStatusChips" class="chips"></div>
+        <div class="ideas-search-wrap">
+          <input id="cinemaSearchInput" class="ideas-search" type="search" placeholder="Поиск по фильму или сериалу..." autocomplete="off" />
+        </div>
+        <div id="cinemaList" class="media-list"></div>
+        <div id="cinemaEmpty" class="empty-state hidden"></div>
+      </div>
+
+      <!-- SUB: BOOKS -->
+      <div id="moreBooksPanel" class="hidden">
+        <div class="section-row">
+          <h2 class="section-title">ЧТЕНИЕ</h2>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button id="refreshBooksBtn" class="icon-btn" type="button" title="Обновить">↻</button>
+            <button id="addBookBtn" class="btn-primary-sm" type="button">+ Книга</button>
+          </div>
+        </div>
+        <div id="booksStatusChips" class="chips"></div>
+        <div class="ideas-search-wrap">
+          <input id="booksSearchInput" class="ideas-search" type="search" placeholder="Поиск по названию или автору..." autocomplete="off" />
+        </div>
+        <div id="booksList" class="media-list"></div>
+        <div id="booksEmpty" class="empty-state hidden"></div>
+      </div>
+
+      <!-- SUB: INFO -->
+      <div id="moreInfoPanel" class="hidden">
+        <div class="section-row">
+          <h2 class="section-title">ИНФА</h2>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button id="refreshInfoBtn" class="icon-btn" type="button" title="Обновить">↻</button>
+            <button id="addInfoBtn" class="btn-primary-sm" type="button">+ Папка</button>
+          </div>
+        </div>
+        <div id="infoList" class="media-list"></div>
+        <div id="infoEmpty" class="empty-state hidden"></div>
       </div>
     </section>
   </div>
@@ -1875,6 +2256,244 @@
     <img id="lightboxImg" src="" alt="Референс" />
   </div>
 
+  <!-- FINANCE MODAL -->
+  <div id="finModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="finModalTitle" class="sheet-title">ОПЕРАЦИЯ</h3>
+        <button id="closeFinModalBtn" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <div id="fmKindSwitch" class="segmented">
+        <button id="fmKindInc" class="seg-btn active" type="button">+ Доход</button>
+        <button id="fmKindExp" class="seg-btn" type="button">− Расход</button>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Название</span></div>
+        <input id="fmTitle" class="input" type="text" placeholder="Заказ, кофе, подписка..." />
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <div class="field-label"><span>Сумма (₽)</span></div>
+          <input id="fmAmount" class="input" type="number" inputmode="decimal" placeholder="0" />
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Дата</span></div>
+          <input id="fmDate" class="input" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Категория</span></div>
+        <select id="fmCategory" class="select"></select>
+      </div>
+
+      <div id="fmIncomeExtra">
+        <div class="field-row-2">
+          <div class="field">
+            <div class="field-label"><span>Кто (Select)</span></div>
+            <select id="fmAssignee" class="select"></select>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Статус</span></div>
+            <select id="fmStatus" class="select"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="check-row">
+            <input id="fmPaid" type="checkbox" />
+            <span>Оплачено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="fmDeleteBtn" class="btn-del hidden" type="button">Удалить</button>
+        <button id="fmSaveBtn" class="btn-save" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CINEMA MODAL -->
+  <div id="cinemaModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="cinemaModalTitle" class="sheet-title">КИНОТЕКА</h3>
+        <div class="sheet-head-actions">
+          <a id="cmNotionLink" class="notion-link-btn hidden" href="#" target="_blank" rel="noopener">Notion ↗</a>
+          <button id="closeCinemaModalBtn" class="icon-btn" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="poster-preview-row">
+        <img id="cmPosterPreview" class="poster-preview-thumb hidden" src="" alt="" />
+        <div style="flex:1;min-width:0;">
+          <input id="cmPosterInput" type="file" accept="image/*" class="hidden" />
+          <button id="cmPosterBtn" class="ref-upload-btn" type="button" style="padding:7px 10px;">+ Постер с телефона</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Название</span></div>
+        <input id="cmTitle" class="input" type="text" placeholder="Фильм или сериал" />
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Полное название / заметка</span></div>
+        <input id="cmFullTitle" class="input" type="text" placeholder="Оригинальное название или сезон..." />
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <div class="field-label"><span>Тип</span></div>
+          <select id="cmType" class="select"></select>
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Статус</span></div>
+          <select id="cmStatus" class="select"></select>
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <div class="field-label"><span>Сейчас (серия / мин)</span></div>
+          <input id="cmCurrent" class="input" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Всего серий / мин</span></div>
+          <input id="cmTotal" class="input" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Оценка</span></div>
+        <select id="cmRate" class="select"></select>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Жанры</span></div>
+        <div id="cmGenrePicker" class="tag-picker"></div>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="cmDeleteBtn" class="btn-del hidden" type="button">Удалить</button>
+        <button id="cmSaveBtn" class="btn-save" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOK MODAL -->
+  <div id="bookModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="bookModalTitle" class="sheet-title">КНИГА</h3>
+        <div class="sheet-head-actions">
+          <a id="bmNotionLink" class="notion-link-btn hidden" href="#" target="_blank" rel="noopener">Notion ↗</a>
+          <button id="closeBookModalBtn" class="icon-btn" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="poster-preview-row">
+        <img id="bmCoverPreview" class="poster-preview-thumb hidden" src="" alt="" />
+        <div style="flex:1;min-width:0;">
+          <input id="bmCoverInput" type="file" accept="image/*" class="hidden" />
+          <button id="bmCoverBtn" class="ref-upload-btn" type="button" style="padding:7px 10px;">+ Обложка с телефона</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Название</span></div>
+        <input id="bmTitle" class="input" type="text" placeholder="Книга, манга или фанфик" />
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Автор (можно через запятую)</span></div>
+        <input id="bmAuthors" class="input" type="text" placeholder="Например: Neil Gaiman" />
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <div class="field-label"><span>Формат</span></div>
+          <select id="bmType" class="select"></select>
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Статус</span></div>
+          <select id="bmStatus" class="select"></select>
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <div class="field-label"><span>Сейчас (стр / глава)</span></div>
+          <input id="bmCurrent" class="input" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Всего стр / глав</span></div>
+          <input id="bmTotal" class="input" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Оценка</span></div>
+        <select id="bmRate" class="select"></select>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="bmDeleteBtn" class="btn-del hidden" type="button">Удалить</button>
+        <button id="bmSaveBtn" class="btn-save" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO MODAL -->
+  <div id="infoModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="infoModalTitle" class="sheet-title">ИНФА</h3>
+        <div class="sheet-head-actions">
+          <a id="infNotionLink" class="notion-link-btn hidden" href="#" target="_blank" rel="noopener">Notion ↗</a>
+          <button id="closeInfoModalBtn" class="icon-btn" type="button">✕</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Название</span></div>
+        <input id="infTitle" class="input" type="text" placeholder="Курс, тема или подборка..." />
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <div class="field-label"><span>Пройдено</span></div>
+          <input id="infDone" class="input" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+        <div class="field">
+          <div class="field-label"><span>Всего</span></div>
+          <input id="infTotal" class="input" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <span>Заметки и ссылки</span>
+          <span id="infLoading" class="hidden" style="text-transform:none;font-weight:400;">Загрузка...</span>
+        </div>
+        <textarea id="infText" class="textarea" placeholder="Ссылки, конспект, полезные ресурсы..."></textarea>
+        <div id="infExtractedLinks" class="info-links-box"></div>
+      </div>
+
+      <div class="sheet-actions">
+        <button id="infDeleteBtn" class="btn-del hidden" type="button">Удалить</button>
+        <button id="infSaveBtn" class="btn-save" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
   <!-- SETTINGS MODAL -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal-sheet">
@@ -1902,7 +2521,7 @@
 
   <script>
     function handleIconFallback(img, showStar) {
-      const variants = ['icon.jpg?v=4', 'icon.jpeg?v=4', 'icon.webp?v=4', 'icon.PNG?v=4', 'icon.JPG?v=4'];
+      const variants = ['icon.jpg?v=5', 'icon.jpeg?v=5', 'icon.webp?v=5', 'icon.PNG?v=5', 'icon.JPG?v=5'];
       const step = parseInt(img.dataset.try || '0', 10);
       if (step < variants.length) {
         img.dataset.try = String(step + 1);
@@ -1967,7 +2586,52 @@
       modalIdeaOldTextIds: [],
       modalIdeaTags: [],
       modalIdeaImages: [],  // existing: { id, url }, pending (new idea): { pending: true, url, base64, mimeType, name }
-      isUploadingRef: false
+      isUploadingRef: false,
+      // Finances (Stage 3)
+      finLoaded: false,
+      finLoading: false,
+      finMonthFilter: '',
+      finKindFilter: 'all',
+      finMonths: [],
+      finIncomes: [],
+      finExpenses: [],
+      finIncCats: ['Работа', 'творчество'],
+      finIncAssignees: ['я', 'лада'],
+      finIncStatuses: ['предварительно', 'обговоренная', 'Done'],
+      finExpCats: ['Еда', 'транспорт', 'Шоппинг', 'Подписки', 'Техника', 'здоровье', 'творчество', 'подарочки', 'налог'],
+      modalFinId: null,
+      modalFinKind: 'expense',
+      // More: Cinema, Books, Info (Stage 3)
+      moreSub: 'cinema',
+      cinemaLoaded: false,
+      cinemaLoading: false,
+      cinemaStatusFilter: 'all',
+      cinemaSearch: '',
+      cinemaItems: [],
+      cinemaStatuses: ['смотрю', 'смотреть следующим', 'хочу посмотреть', 'посмотрено'],
+      cinemaTypes: ['фильм', 'сериал', 'мультик', 'шоу'],
+      cinemaRates: ['❤', '⭐', '⭐⭐', '⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'],
+      cinemaGenres: ['Fiction', 'Non-Fiction', 'Romance', 'Comedy'],
+      modalCinemaId: null,
+      modalCinemaGenres: [],
+      modalCinemaPendingPoster: null,
+      booksLoaded: false,
+      booksLoading: false,
+      booksStatusFilter: 'all',
+      booksSearch: '',
+      booksItems: [],
+      booksStatuses: ['Reading', 'Next to Read', 'Want to Read', 'Read'],
+      booksTypes: ['Book', 'Manga', 'Graphic Novel', 'fanfic'],
+      booksRates: ['❤', '⭐', '⭐⭐', '⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'],
+      modalBookId: null,
+      modalBookPendingCover: null,
+      infoLoaded: false,
+      infoLoading: false,
+      infoItems: [],
+      infoDetailsCache: {},
+      modalInfoId: null,
+      modalInfoOrigText: '',
+      modalInfoOldTextIds: []
     };
 
     const IDEA_CATEGORIES = [
@@ -2102,6 +2766,31 @@
           if (ci.ideaTagMeta) state.ideaTagMeta = ci.ideaTagMeta;
           if (ci.ideaPreviews) state.ideaPreviews = ci.ideaPreviews;
         }
+      } catch (e) {}
+      try {
+        const rawS3 = localStorage.getItem('nc_stage3_cache_v1');
+        if (rawS3) {
+          const s3 = JSON.parse(rawS3);
+          if (Array.isArray(s3.finMonths)) state.finMonths = s3.finMonths;
+          if (Array.isArray(s3.finIncomes)) state.finIncomes = s3.finIncomes;
+          if (Array.isArray(s3.finExpenses)) state.finExpenses = s3.finExpenses;
+          if (Array.isArray(s3.cinemaItems)) state.cinemaItems = s3.cinemaItems;
+          if (Array.isArray(s3.booksItems)) state.booksItems = s3.booksItems;
+          if (Array.isArray(s3.infoItems)) state.infoItems = s3.infoItems;
+        }
+      } catch (e) {}
+    }
+
+    function saveStage3Cache() {
+      try {
+        localStorage.setItem('nc_stage3_cache_v1', JSON.stringify({
+          finMonths: state.finMonths,
+          finIncomes: state.finIncomes,
+          finExpenses: state.finExpenses,
+          cinemaItems: state.cinemaItems,
+          booksItems: state.booksItems,
+          infoItems: state.infoItems
+        }));
       } catch (e) {}
     }
 
@@ -2249,6 +2938,14 @@
           loadIdeasCategory(state.ideaCategory, true);
         }
       }
+      if (tab === 'finances') {
+        renderFinancesTab();
+        if (!state.finLoaded) loadFinances(true);
+      }
+      if (tab === 'more') {
+        renderMoreTab();
+        ensureMoreSubLoaded(state.moreSub, true);
+      }
     }
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -2313,7 +3010,12 @@
 
     document.getElementById('syncBtn').addEventListener('click', () => {
       if (state.tab === 'ideas') loadIdeasCategory(state.ideaCategory, false);
-      else syncDashboard(false);
+      else if (state.tab === 'finances') loadFinances(false);
+      else if (state.tab === 'more') {
+        if (state.moreSub === 'cinema') loadCinema(false);
+        else if (state.moreSub === 'books') loadBooks(false);
+        else loadInfo(false);
+      } else syncDashboard(false);
     });
 
     // Settings modal
@@ -3914,6 +4616,1457 @@
         showToast('Идея удалена из Notion');
       } catch (err) {
         showToast('Ошибка удаления: ' + err.message);
+      }
+    });
+
+
+    // ---------- FINANCES TAB (STAGE 3) ----------
+
+    const MONTHS_RU_LOWER = [
+      'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
+      'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
+    ];
+
+    function getCurrentMonthTitleRu() {
+      const d = getTodayDate();
+      return MONTHS_RU_LOWER[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    function formatRub(val) {
+      const n = Math.round(Number(val) || 0);
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function monthTitleSortVal(title) {
+      if (!title) return 0;
+      const parts = title.toLowerCase().trim().split(/\s+/);
+      if (parts.length < 2) return 0;
+      const mIdx = MONTHS_RU_LOWER.indexOf(parts[0]);
+      const yr = parseInt(parts[1], 10) || 0;
+      return yr * 100 + (mIdx === -1 ? 0 : mIdx + 1);
+    }
+
+    async function loadFinances(silent) {
+      if (state.finLoading) return;
+      state.finLoading = true;
+      setSyncStatus('syncing', 'Финансы...');
+      renderFinancesTab();
+      try {
+        const data = await apiCall({ action: 'getFinances' });
+        state.finMonths = (data.months || []).slice().sort((a, b) => monthTitleSortVal(b.title) - monthTitleSortVal(a.title));
+        state.finIncomes = data.incomes || [];
+        state.finExpenses = data.expenses || [];
+        if (data.incomeCategories && data.incomeCategories.length) state.finIncCats = data.incomeCategories;
+        if (data.incomeAssignees && data.incomeAssignees.length) state.finIncAssignees = data.incomeAssignees;
+        if (data.incomeStatuses && data.incomeStatuses.length) state.finIncStatuses = data.incomeStatuses;
+        if (data.expenseCategories && data.expenseCategories.length) state.finExpCats = data.expenseCategories;
+        state.finLoaded = true;
+
+        // Default to current month if available and no filter chosen yet
+        if (!state.finMonthFilter) {
+          const curTitle = getCurrentMonthTitleRu();
+          const hasCur = state.finMonths.some(m => m.title.toLowerCase() === curTitle);
+          state.finMonthFilter = hasCur ? curTitle : (state.finMonths[0] ? state.finMonths[0].title.toLowerCase() : 'all');
+        }
+
+        saveStage3Cache();
+        setSyncStatus('', 'Notion');
+        if (!silent) showToast('Финансы обновлены');
+      } catch (err) {
+        setSyncStatus('error', 'Ошибка');
+        if (err.message === 'INVALID_PIN') showAuthScreen('Неверный пин-код');
+        else showToast('Финансы: ' + err.message);
+      } finally {
+        state.finLoading = false;
+        renderFinancesTab();
+      }
+    }
+
+    function renderFinancesTab() {
+      const activeMonth = (state.finMonthFilter || getCurrentMonthTitleRu()).toLowerCase();
+
+      // Build month list from finMonths + any monthTitle present in items
+      const monthNamesSet = {};
+      state.finMonths.forEach(m => { if (m.title) monthNamesSet[m.title.toLowerCase()] = m.title; });
+      state.finIncomes.forEach(i => { if (i.monthTitle) monthNamesSet[i.monthTitle.toLowerCase()] = i.monthTitle; });
+      state.finExpenses.forEach(e => { if (e.monthTitle) monthNamesSet[e.monthTitle.toLowerCase()] = e.monthTitle; });
+      const curM = getCurrentMonthTitleRu();
+      if (!monthNamesSet[curM]) monthNamesSet[curM] = curM;
+
+      const monthTitles = Object.keys(monthNamesSet)
+        .sort((a, b) => monthTitleSortVal(b) - monthTitleSortVal(a));
+
+      const mChips = document.getElementById('finMonthChips');
+      mChips.innerHTML = '';
+
+      const allMBtn = document.createElement('button');
+      allMBtn.type = 'button';
+      allMBtn.className = 'chip' + (activeMonth === 'all' ? ' active' : '');
+      allMBtn.textContent = 'Все месяцы';
+      allMBtn.addEventListener('click', () => {
+        state.finMonthFilter = 'all';
+        renderFinancesTab();
+      });
+      mChips.appendChild(allMBtn);
+
+      monthTitles.forEach(mk => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (activeMonth === mk ? ' active' : '');
+        b.textContent = monthNamesSet[mk];
+        b.addEventListener('click', () => {
+          state.finMonthFilter = mk;
+          renderFinancesTab();
+        });
+        mChips.appendChild(b);
+      });
+
+      const matchMonth = (item) => {
+        if (activeMonth === 'all') return true;
+        return (item.monthTitle || '').toLowerCase() === activeMonth;
+      };
+
+      const monthIncs = state.finIncomes.filter(matchMonth);
+      const monthExps = state.finExpenses.filter(matchMonth);
+
+      const sumInc = monthIncs.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const sumExp = monthExps.reduce((acc, x) => acc + (Number(x.amount) || 0), 0);
+      const sumNet = sumInc - sumExp;
+
+      document.getElementById('finSumInc').textContent = '+' + formatRub(sumInc);
+      document.getElementById('finSumExp').textContent = '−' + formatRub(sumExp);
+      const netEl = document.getElementById('finSumNet');
+      netEl.textContent = (sumNet >= 0 ? '' : '−') + formatRub(Math.abs(sumNet));
+      netEl.className = 'fin-stat-val' + (sumNet > 0 ? ' pos' : (sumNet < 0 ? ' neg' : ''));
+
+      const unpaidCount = monthIncs.filter(x => !x.paid).length;
+      const filterDefs = [
+        { id: 'all', label: 'Все', cnt: monthIncs.length + monthExps.length },
+        { id: 'income', label: 'Доходы', cnt: monthIncs.length },
+        { id: 'expense', label: 'Расходы', cnt: monthExps.length },
+        { id: 'unpaid', label: 'Не оплачено', cnt: unpaidCount }
+      ];
+
+      const fChips = document.getElementById('finFilterChips');
+      fChips.innerHTML = '';
+      filterDefs.forEach(f => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (state.finKindFilter === f.id ? ' active' : '');
+        btn.innerHTML = f.label + '<span class="cnt">' + f.cnt + '</span>';
+        btn.addEventListener('click', () => {
+          state.finKindFilter = f.id;
+          renderFinancesTab();
+        });
+        fChips.appendChild(btn);
+      });
+
+      let combined = [];
+      if (state.finKindFilter === 'income') combined = monthIncs.slice();
+      else if (state.finKindFilter === 'expense') combined = monthExps.slice();
+      else if (state.finKindFilter === 'unpaid') combined = monthIncs.filter(x => !x.paid);
+      else combined = monthIncs.concat(monthExps);
+
+      combined.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const listEl = document.getElementById('finList');
+      const emptyEl = document.getElementById('finEmpty');
+      listEl.innerHTML = '';
+
+      if (combined.length === 0) {
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = state.finLoading ? 'Загрузка финансов из Notion...' : 'Записей за этот период нет';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      combined.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'fin-card';
+
+        const left = document.createElement('div');
+        left.className = 'fin-card-left';
+
+        const title = document.createElement('div');
+        title.className = 'fin-card-title';
+        title.textContent = item.title;
+        left.appendChild(title);
+
+        const meta = document.createElement('div');
+        meta.className = 'task-meta';
+        if (item.date) {
+          const dTag = document.createElement('span');
+          dTag.className = 'tag';
+          dTag.textContent = formatShortDate(item.date);
+          meta.appendChild(dTag);
+        }
+        if (item.category) {
+          const cTag = document.createElement('span');
+          cTag.className = 'tag';
+          cTag.textContent = item.category;
+          meta.appendChild(cTag);
+        }
+        if (item.kind === 'income' && item.assignee) {
+          const aTag = document.createElement('span');
+          aTag.className = 'tag';
+          aTag.textContent = item.assignee;
+          meta.appendChild(aTag);
+        }
+        if (item.kind === 'income' && item.status) {
+          const sTag = document.createElement('span');
+          sTag.className = 'tag';
+          sTag.textContent = item.status;
+          meta.appendChild(sTag);
+        }
+        left.appendChild(meta);
+
+        const right = document.createElement('div');
+        right.className = 'fin-card-right';
+
+        const amt = document.createElement('div');
+        amt.className = 'fin-amount ' + (item.kind === 'income' ? 'inc' : 'exp');
+        amt.textContent = (item.kind === 'income' ? '+' : '−') + formatRub(item.amount);
+        right.appendChild(amt);
+
+        if (item.kind === 'income') {
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.className = 'paid-pill' + (item.paid ? ' paid' : '');
+          pBtn.textContent = item.paid ? '✓ Оплачено' : 'Ждёт оплаты';
+          pBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleIncomePaid(item);
+          });
+          right.appendChild(pBtn);
+        }
+
+        card.appendChild(left);
+        card.appendChild(right);
+        card.addEventListener('click', () => openFinanceModal(item.kind, item));
+        listEl.appendChild(card);
+      });
+    }
+
+    async function toggleIncomePaid(item) {
+      const prev = item.paid;
+      item.paid = !prev;
+      saveStage3Cache();
+      renderFinancesTab();
+      setSyncStatus('syncing', 'Сохраняю...');
+      try {
+        await apiCall({ action: 'updateFinance', id: item.id, kind: 'income', paid: item.paid });
+        setSyncStatus('', 'Notion');
+      } catch (err) {
+        item.paid = prev;
+        saveStage3Cache();
+        renderFinancesTab();
+        setSyncStatus('error', 'Ошибка');
+        showToast('Ошибка: ' + err.message);
+      }
+    }
+
+    function populateFinanceSelects(kind) {
+      const isInc = kind === 'income';
+      document.getElementById('fmKindInc').classList.toggle('active', isInc);
+      document.getElementById('fmKindExp').classList.toggle('active', !isInc);
+      document.getElementById('fmIncomeExtra').classList.toggle('hidden', !isInc);
+
+      const catSel = document.getElementById('fmCategory');
+      catSel.innerHTML = '<option value="">Без категории</option>';
+      const cats = isInc ? state.finIncCats : state.finExpCats;
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catSel.appendChild(opt);
+      });
+
+      if (isInc) {
+        const asSel = document.getElementById('fmAssignee');
+        asSel.innerHTML = '<option value="">—</option>';
+        state.finIncAssignees.forEach(a => {
+          const opt = document.createElement('option');
+          opt.value = a;
+          opt.textContent = a;
+          asSel.appendChild(opt);
+        });
+
+        const stSel = document.getElementById('fmStatus');
+        stSel.innerHTML = '';
+        state.finIncStatuses.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s;
+          opt.textContent = s;
+          stSel.appendChild(opt);
+        });
+      }
+    }
+
+    function openFinanceModal(kind, item) {
+      const isEdit = Boolean(item);
+      state.modalFinId = isEdit ? item.id : null;
+      state.modalFinKind = isEdit ? item.kind : kind;
+
+      document.getElementById('finModalTitle').textContent = isEdit
+        ? (state.modalFinKind === 'income' ? 'РЕДАКТИРОВАТЬ ДОХОД' : 'РЕДАКТИРОВАТЬ РАСХОД')
+        : (state.modalFinKind === 'income' ? 'НОВЫЙ ДОХОД' : 'НОВЫЙ РАСХОД');
+      document.getElementById('fmKindSwitch').classList.toggle('hidden', isEdit);
+      document.getElementById('fmDeleteBtn').classList.toggle('hidden', !isEdit);
+
+      populateFinanceSelects(state.modalFinKind);
+
+      document.getElementById('fmTitle').value = isEdit ? item.title : '';
+      document.getElementById('fmAmount').value = isEdit ? item.amount : '';
+      document.getElementById('fmDate').value = isEdit ? (item.date || getTodayIso()) : getTodayIso();
+      document.getElementById('fmCategory').value = isEdit ? (item.category || '') : '';
+
+      if (state.modalFinKind === 'income') {
+        document.getElementById('fmAssignee').value = isEdit ? (item.assignee || '') : 'я';
+        document.getElementById('fmStatus').value = isEdit ? (item.status || state.finIncStatuses[0]) : (state.finIncStatuses[0] || '');
+        document.getElementById('fmPaid').checked = isEdit ? Boolean(item.paid) : true;
+      }
+
+      document.getElementById('finModal').classList.add('open');
+      if (!isEdit) setTimeout(() => document.getElementById('fmTitle').focus(), 120);
+    }
+
+    function closeFinModal() {
+      document.getElementById('finModal').classList.remove('open');
+      state.modalFinId = null;
+    }
+
+    document.getElementById('addIncomeBtn').addEventListener('click', () => openFinanceModal('income', null));
+    document.getElementById('addExpenseBtn').addEventListener('click', () => openFinanceModal('expense', null));
+    document.getElementById('refreshFinBtn').addEventListener('click', () => loadFinances(false));
+    document.getElementById('closeFinModalBtn').addEventListener('click', closeFinModal);
+    document.getElementById('finModal').addEventListener('click', (e) => {
+      if (e.target.id === 'finModal') closeFinModal();
+    });
+
+    document.getElementById('fmKindInc').addEventListener('click', () => {
+      state.modalFinKind = 'income';
+      populateFinanceSelects('income');
+      document.getElementById('finModalTitle').textContent = 'НОВЫЙ ДОХОД';
+    });
+    document.getElementById('fmKindExp').addEventListener('click', () => {
+      state.modalFinKind = 'expense';
+      populateFinanceSelects('expense');
+      document.getElementById('finModalTitle').textContent = 'НОВЫЙ РАСХОД';
+    });
+
+    document.getElementById('fmSaveBtn').addEventListener('click', async () => {
+      const title = document.getElementById('fmTitle').value.trim();
+      const amount = parseFloat(document.getElementById('fmAmount').value);
+      const date = document.getElementById('fmDate').value || getTodayIso();
+      const category = document.getElementById('fmCategory').value;
+      const isInc = state.modalFinKind === 'income';
+      const assignee = isInc ? document.getElementById('fmAssignee').value : '';
+      const status = isInc ? document.getElementById('fmStatus').value : '';
+      const paid = isInc ? document.getElementById('fmPaid').checked : false;
+
+      if (!title) { showToast('Введи название'); return; }
+      if (isNaN(amount)) { showToast('Введи сумму'); return; }
+
+      const btn = document.getElementById('fmSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Сохраняю...';
+
+      try {
+        if (state.modalFinId) {
+          await apiCall({
+            action: 'updateFinance',
+            id: state.modalFinId,
+            kind: state.modalFinKind,
+            title, amount, date, category, assignee, status, paid
+          });
+          const arr = isInc ? state.finIncomes : state.finExpenses;
+          const found = arr.find(x => x.id === state.modalFinId);
+          if (found) {
+            found.title = title;
+            found.amount = amount;
+            found.date = date;
+            found.category = category;
+            const dParts = date.split('-');
+            if (dParts.length === 3) {
+              found.monthTitle = MONTHS_RU_LOWER[parseInt(dParts[1], 10) - 1] + ' ' + dParts[0];
+            }
+            if (isInc) {
+              found.assignee = assignee;
+              found.status = status;
+              found.paid = paid;
+            }
+          }
+          showToast('Сохранено в Notion');
+        } else {
+          const created = await apiCall({
+            action: 'createFinance',
+            kind: state.modalFinKind,
+            title, amount, date, category, assignee, status, paid
+          });
+          if (isInc) state.finIncomes.unshift(created);
+          else state.finExpenses.unshift(created);
+          showToast((isInc ? 'Доход' : 'Расход') + ' добавлен в Notion ✦');
+        }
+        saveStage3Cache();
+        closeFinModal();
+        renderFinancesTab();
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Сохранить';
+      }
+    });
+
+    document.getElementById('fmDeleteBtn').addEventListener('click', async () => {
+      if (!state.modalFinId) return;
+      if (!confirm('Удалить эту запись из Notion?')) return;
+      const id = state.modalFinId;
+      const isInc = state.modalFinKind === 'income';
+      try {
+        await apiCall({ action: 'deleteFinance', id: id });
+        if (isInc) state.finIncomes = state.finIncomes.filter(x => x.id !== id);
+        else state.finExpenses = state.finExpenses.filter(x => x.id !== id);
+        saveStage3Cache();
+        closeFinModal();
+        renderFinancesTab();
+        showToast('Удалено из Notion');
+      } catch (err) {
+        showToast('Ошибка удаления: ' + err.message);
+      }
+    });
+
+    // ---------- MORE TAB (CINEMA, BOOKS, INFO) ----------
+
+    function switchMoreSub(sub) {
+      state.moreSub = sub;
+      renderMoreTab();
+      ensureMoreSubLoaded(sub, true);
+    }
+
+    function ensureMoreSubLoaded(sub, silent) {
+      if (sub === 'cinema' && !state.cinemaLoaded) loadCinema(silent);
+      if (sub === 'books' && !state.booksLoaded) loadBooks(silent);
+      if (sub === 'info' && !state.infoLoaded) loadInfo(silent);
+    }
+
+    function renderMoreTab() {
+      const s = state.moreSub;
+      document.getElementById('moreSubCinema').classList.toggle('active', s === 'cinema');
+      document.getElementById('moreSubBooks').classList.toggle('active', s === 'books');
+      document.getElementById('moreSubInfo').classList.toggle('active', s === 'info');
+
+      document.getElementById('moreCinemaPanel').classList.toggle('hidden', s !== 'cinema');
+      document.getElementById('moreBooksPanel').classList.toggle('hidden', s !== 'books');
+      document.getElementById('moreInfoPanel').classList.toggle('hidden', s !== 'info');
+
+      if (s === 'cinema') renderCinemaList();
+      if (s === 'books') renderBooksList();
+      if (s === 'info') renderInfoList();
+    }
+
+    document.getElementById('moreSubCinema').addEventListener('click', () => switchMoreSub('cinema'));
+    document.getElementById('moreSubBooks').addEventListener('click', () => switchMoreSub('books'));
+    document.getElementById('moreSubInfo').addEventListener('click', () => switchMoreSub('info'));
+
+    // --- CINEMA ---
+    async function loadCinema(silent) {
+      if (state.cinemaLoading) return;
+      state.cinemaLoading = true;
+      setSyncStatus('syncing', 'Кинотека...');
+      renderCinemaList();
+      try {
+        const data = await apiCall({ action: 'getCinema' });
+        state.cinemaItems = data.items || [];
+        if (data.statuses && data.statuses.length) state.cinemaStatuses = data.statuses;
+        if (data.types && data.types.length) state.cinemaTypes = data.types;
+        if (data.rates && data.rates.length) state.cinemaRates = data.rates;
+        if (data.genres && data.genres.length) state.cinemaGenres = data.genres;
+        state.cinemaLoaded = true;
+        saveStage3Cache();
+        setSyncStatus('', 'Notion');
+        if (!silent) showToast('Кинотека обновлена');
+      } catch (err) {
+        setSyncStatus('error', 'Ошибка');
+        if (err.message === 'INVALID_PIN') showAuthScreen('Неверный пин-код');
+        else showToast('Кинотека: ' + err.message);
+      } finally {
+        state.cinemaLoading = false;
+        renderCinemaList();
+      }
+    }
+
+    function renderCinemaList() {
+      const chipsEl = document.getElementById('cinemaStatusChips');
+      chipsEl.innerHTML = '';
+
+      const statusOrder = ['смотрю', 'смотреть следующим', 'хочу посмотреть', 'посмотрено'];
+      const statuses = state.cinemaStatuses.slice().sort((a, b) => {
+        const ia = statusOrder.indexOf(a);
+        const ib = statusOrder.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+
+      const defs = [{ id: 'all', label: 'Все', cnt: state.cinemaItems.length }].concat(
+        statuses.map(st => ({
+          id: st,
+          label: st,
+          cnt: state.cinemaItems.filter(x => x.status === st).length
+        }))
+      );
+
+      defs.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.cinemaStatusFilter === d.id ? ' active' : '');
+        b.innerHTML = d.label + '<span class="cnt">' + d.cnt + '</span>';
+        b.addEventListener('click', () => {
+          state.cinemaStatusFilter = d.id;
+          renderCinemaList();
+        });
+        chipsEl.appendChild(b);
+      });
+
+      const q = (state.cinemaSearch || '').trim().toLowerCase();
+      const filtered = state.cinemaItems.filter(item => {
+        if (state.cinemaStatusFilter !== 'all' && item.status !== state.cinemaStatusFilter) return false;
+        if (q) {
+          const hay = (item.title + ' ' + item.fullTitle + ' ' + (item.genres || []).join(' ')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('cinemaList');
+      const emptyEl = document.getElementById('cinemaEmpty');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = state.cinemaLoading ? 'Загрузка кинотеки...' : 'Ничего не найдено';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'media-card';
+
+        if (item.cover) {
+          const img = document.createElement('img');
+          img.className = 'media-poster';
+          img.src = item.cover;
+          img.alt = item.title;
+          img.loading = 'lazy';
+          img.onerror = () => { img.style.display = 'none'; };
+          card.appendChild(img);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'media-body';
+
+        const top = document.createElement('div');
+        const head = document.createElement('div');
+        head.className = 'media-head';
+        const title = document.createElement('div');
+        title.className = 'media-title';
+        title.textContent = item.title;
+        head.appendChild(title);
+        if (item.rate) {
+          const rate = document.createElement('span');
+          rate.className = 'media-rate';
+          rate.textContent = item.rate;
+          head.appendChild(rate);
+        }
+        top.appendChild(head);
+
+        const meta = document.createElement('div');
+        meta.className = 'task-meta';
+        if (item.type) {
+          const t = document.createElement('span');
+          t.className = 'tag';
+          t.textContent = item.type;
+          meta.appendChild(t);
+        }
+        if (item.status) {
+          const st = document.createElement('span');
+          st.className = 'tag' + (item.status === 'смотрю' ? ' today' : '');
+          st.textContent = item.status;
+          meta.appendChild(st);
+        }
+        top.appendChild(meta);
+        body.appendChild(top);
+
+        // Progress + quick -/+ episode stepper
+        const cur = Number(item.current) || 0;
+        const tot = Number(item.total) || 0;
+        const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : 0;
+
+        const progRow = document.createElement('div');
+        progRow.className = 'media-prog-row';
+
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'step-btn';
+        minusBtn.textContent = '−';
+        minusBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bumpCinemaProgress(item, -1);
+        });
+
+        const track = document.createElement('div');
+        track.className = 'prog-track';
+        track.innerHTML = '<div class="prog-fill" style="width:' + pct + '%;"></div>';
+
+        const lbl = document.createElement('span');
+        lbl.style.fontSize = '10.5px';
+        lbl.style.color = 'var(--ink-muted)';
+        lbl.style.whiteSpace = 'nowrap';
+        lbl.textContent = tot > 0 ? (cur + '/' + tot) : String(cur);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'step-btn';
+        plusBtn.textContent = '+';
+        plusBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bumpCinemaProgress(item, 1);
+        });
+
+        progRow.appendChild(minusBtn);
+        progRow.appendChild(track);
+        progRow.appendChild(lbl);
+        progRow.appendChild(plusBtn);
+        body.appendChild(progRow);
+
+        card.appendChild(body);
+        card.addEventListener('click', () => openCinemaModal(item));
+        listEl.appendChild(card);
+      });
+    }
+
+    async function bumpCinemaProgress(item, delta) {
+      const prev = Number(item.current) || 0;
+      const tot = Number(item.total) || 0;
+      let next = Math.max(0, prev + delta);
+      if (tot > 0 && next > tot) next = tot;
+      if (next === prev) return;
+
+      item.current = next;
+      const prevStatus = item.status;
+      if (tot > 0 && next >= tot && state.cinemaStatuses.indexOf('посмотрено') !== -1) {
+        item.status = 'посмотрено';
+      }
+      saveStage3Cache();
+      renderCinemaList();
+      setSyncStatus('syncing', 'Сохраняю...');
+      try {
+        await apiCall({ action: 'updateCinema', id: item.id, current: next, status: item.status });
+        setSyncStatus('', 'Notion');
+      } catch (err) {
+        item.current = prev;
+        item.status = prevStatus;
+        saveStage3Cache();
+        renderCinemaList();
+        setSyncStatus('error', 'Ошибка');
+        showToast('Ошибка: ' + err.message);
+      }
+    }
+
+    function renderCinemaGenresPicker() {
+      const picker = document.getElementById('cmGenrePicker');
+      picker.innerHTML = '';
+      state.cinemaGenres.forEach(g => {
+        const active = state.modalCinemaGenres.indexOf(g) !== -1;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (active ? ' active' : '');
+        btn.textContent = g;
+        btn.addEventListener('click', () => {
+          const idx = state.modalCinemaGenres.indexOf(g);
+          if (idx === -1) state.modalCinemaGenres.push(g);
+          else state.modalCinemaGenres.splice(idx, 1);
+          renderCinemaGenresPicker();
+        });
+        picker.appendChild(btn);
+      });
+    }
+
+    function fillSelect(selId, options, emptyLabel) {
+      const sel = document.getElementById(selId);
+      sel.innerHTML = emptyLabel !== null ? '<option value="">' + emptyLabel + '</option>' : '';
+      options.forEach(o => {
+        const opt = document.createElement('option');
+        opt.value = o;
+        opt.textContent = o;
+        sel.appendChild(opt);
+      });
+    }
+
+    function openCinemaModal(item) {
+      const isEdit = Boolean(item);
+      state.modalCinemaId = isEdit ? item.id : null;
+      state.modalCinemaGenres = isEdit ? (item.genres || []).slice() : [];
+      state.modalCinemaPendingPoster = null;
+
+      document.getElementById('cinemaModalTitle').textContent = isEdit ? 'КИНОТЕКА' : 'ДОБАВИТЬ В КИНОТЕКУ';
+      document.getElementById('cmDeleteBtn').classList.toggle('hidden', !isEdit);
+
+      const nLink = document.getElementById('cmNotionLink');
+      if (isEdit && item.url) { nLink.href = item.url; nLink.classList.remove('hidden'); }
+      else nLink.classList.add('hidden');
+
+      fillSelect('cmType', state.cinemaTypes, '—');
+      fillSelect('cmStatus', state.cinemaStatuses, '—');
+      fillSelect('cmRate', state.cinemaRates, 'Без оценки');
+
+      document.getElementById('cmTitle').value = isEdit ? item.title : '';
+      document.getElementById('cmFullTitle').value = isEdit ? (item.fullTitle || '') : '';
+      document.getElementById('cmType').value = isEdit ? (item.type || '') : (state.cinemaTypes[0] || '');
+      document.getElementById('cmStatus').value = isEdit ? (item.status || '') : 'хочу посмотреть';
+      document.getElementById('cmCurrent').value = isEdit ? (item.current || 0) : '';
+      document.getElementById('cmTotal').value = isEdit ? (item.total || '') : '';
+      document.getElementById('cmRate').value = isEdit ? (item.rate || '') : '';
+
+      const pPrev = document.getElementById('cmPosterPreview');
+      if (isEdit && item.cover) {
+        pPrev.src = item.cover;
+        pPrev.classList.remove('hidden');
+      } else {
+        pPrev.src = '';
+        pPrev.classList.add('hidden');
+      }
+
+      renderCinemaGenresPicker();
+      document.getElementById('cinemaModal').classList.add('open');
+      if (!isEdit) setTimeout(() => document.getElementById('cmTitle').focus(), 120);
+    }
+
+    function closeCinemaModal() {
+      document.getElementById('cinemaModal').classList.remove('open');
+      state.modalCinemaId = null;
+    }
+
+    document.getElementById('refreshCinemaBtn').addEventListener('click', () => loadCinema(false));
+    document.getElementById('addCinemaBtn').addEventListener('click', () => openCinemaModal(null));
+    document.getElementById('cinemaSearchInput').addEventListener('input', (e) => {
+      state.cinemaSearch = e.target.value;
+      renderCinemaList();
+    });
+    document.getElementById('closeCinemaModalBtn').addEventListener('click', closeCinemaModal);
+    document.getElementById('cinemaModal').addEventListener('click', (e) => {
+      if (e.target.id === 'cinemaModal') closeCinemaModal();
+    });
+
+    document.getElementById('cmPosterBtn').addEventListener('click', () => {
+      document.getElementById('cmPosterInput').value = '';
+      document.getElementById('cmPosterInput').click();
+    });
+    document.getElementById('cmPosterInput').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const comp = await compressImageFile(f);
+        state.modalCinemaPendingPoster = { name: comp.name, mimeType: comp.mimeType, base64: comp.base64 };
+        const pPrev = document.getElementById('cmPosterPreview');
+        pPrev.src = comp.dataUrl;
+        pPrev.classList.remove('hidden');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById('cmSaveBtn').addEventListener('click', async () => {
+      const title = document.getElementById('cmTitle').value.trim();
+      if (!title) { showToast('Введи название'); return; }
+
+      const payload = {
+        title,
+        fullTitle: document.getElementById('cmFullTitle').value.trim(),
+        type: document.getElementById('cmType').value,
+        status: document.getElementById('cmStatus').value,
+        current: document.getElementById('cmCurrent').value,
+        total: document.getElementById('cmTotal').value,
+        rate: document.getElementById('cmRate').value,
+        genres: state.modalCinemaGenres,
+        posterImage: state.modalCinemaPendingPoster
+      };
+
+      const btn = document.getElementById('cmSaveBtn');
+      btn.disabled = true;
+      btn.textContent = payload.posterImage ? 'Загружаю постер...' : 'Сохраняю...';
+
+      try {
+        if (state.modalCinemaId) {
+          const res = await apiCall(Object.assign({ action: 'updateCinema', id: state.modalCinemaId }, payload));
+          const item = state.cinemaItems.find(x => x.id === state.modalCinemaId);
+          if (item) {
+            item.title = payload.title;
+            item.fullTitle = payload.fullTitle;
+            item.type = payload.type;
+            item.status = payload.status;
+            item.current = Number(payload.current) || 0;
+            item.total = Number(payload.total) || 0;
+            item.rate = payload.rate;
+            item.genres = payload.genres.slice();
+            if (res && res.cover) item.cover = res.cover;
+          }
+          showToast('Сохранено в Notion');
+        } else {
+          const created = await apiCall(Object.assign({ action: 'createCinema' }, payload));
+          state.cinemaItems.unshift(created);
+          showToast('Добавлено в кинотеку ✦');
+        }
+        saveStage3Cache();
+        closeCinemaModal();
+        renderCinemaList();
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Сохранить';
+      }
+    });
+
+    document.getElementById('cmDeleteBtn').addEventListener('click', async () => {
+      if (!state.modalCinemaId) return;
+      if (!confirm('Удалить эту карточку из кинотеки?')) return;
+      const id = state.modalCinemaId;
+      try {
+        await apiCall({ action: 'deleteCinema', id: id });
+        state.cinemaItems = state.cinemaItems.filter(x => x.id !== id);
+        saveStage3Cache();
+        closeCinemaModal();
+        renderCinemaList();
+        showToast('Удалено из Notion');
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      }
+    });
+
+    // --- BOOKS (LIBRARY) ---
+    const BOOK_STATUS_RU = {
+      'Reading': 'Читаю',
+      'Next to Read': 'Следующее',
+      'Want to Read': 'Хочу',
+      'Read': 'Прочитано'
+    };
+
+    async function loadBooks(silent) {
+      if (state.booksLoading) return;
+      state.booksLoading = true;
+      setSyncStatus('syncing', 'Чтение...');
+      renderBooksList();
+      try {
+        const data = await apiCall({ action: 'getBooks' });
+        state.booksItems = data.items || [];
+        if (data.statuses && data.statuses.length) state.booksStatuses = data.statuses;
+        if (data.types && data.types.length) state.booksTypes = data.types;
+        if (data.rates && data.rates.length) state.booksRates = data.rates;
+        state.booksLoaded = true;
+        saveStage3Cache();
+        setSyncStatus('', 'Notion');
+        if (!silent) showToast('Чтение обновлено');
+      } catch (err) {
+        setSyncStatus('error', 'Ошибка');
+        if (err.message === 'INVALID_PIN') showAuthScreen('Неверный пин-код');
+        else showToast('Чтение: ' + err.message);
+      } finally {
+        state.booksLoading = false;
+        renderBooksList();
+      }
+    }
+
+    function renderBooksList() {
+      const chipsEl = document.getElementById('booksStatusChips');
+      chipsEl.innerHTML = '';
+
+      const order = ['Reading', 'Next to Read', 'Want to Read', 'Read'];
+      const statuses = state.booksStatuses.slice().sort((a, b) => {
+        const ia = order.indexOf(a);
+        const ib = order.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+
+      const defs = [{ id: 'all', label: 'Все', cnt: state.booksItems.length }].concat(
+        statuses.map(st => ({
+          id: st,
+          label: BOOK_STATUS_RU[st] || st,
+          cnt: state.booksItems.filter(x => x.status === st).length
+        }))
+      );
+
+      defs.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (state.booksStatusFilter === d.id ? ' active' : '');
+        b.innerHTML = d.label + '<span class="cnt">' + d.cnt + '</span>';
+        b.addEventListener('click', () => {
+          state.booksStatusFilter = d.id;
+          renderBooksList();
+        });
+        chipsEl.appendChild(b);
+      });
+
+      const q = (state.booksSearch || '').trim().toLowerCase();
+      const filtered = state.booksItems.filter(item => {
+        if (state.booksStatusFilter !== 'all' && item.status !== state.booksStatusFilter) return false;
+        if (q) {
+          const hay = (item.title + ' ' + item.fullTitle + ' ' + (item.authors || []).join(' ')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('booksList');
+      const emptyEl = document.getElementById('booksEmpty');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = state.booksLoading ? 'Загрузка библиотеки...' : 'Книг пока нет';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'media-card';
+
+        if (item.cover) {
+          const img = document.createElement('img');
+          img.className = 'media-poster';
+          img.src = item.cover;
+          img.alt = item.title;
+          img.loading = 'lazy';
+          img.onerror = () => { img.style.display = 'none'; };
+          card.appendChild(img);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'media-body';
+
+        const top = document.createElement('div');
+        const head = document.createElement('div');
+        head.className = 'media-head';
+        const title = document.createElement('div');
+        title.className = 'media-title';
+        title.textContent = item.title;
+        head.appendChild(title);
+        if (item.rate) {
+          const rate = document.createElement('span');
+          rate.className = 'media-rate';
+          rate.textContent = item.rate;
+          head.appendChild(rate);
+        }
+        top.appendChild(head);
+
+        if (item.authors && item.authors.length > 0) {
+          const sub = document.createElement('div');
+          sub.className = 'media-sub';
+          sub.textContent = item.authors.join(', ');
+          top.appendChild(sub);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'task-meta';
+        if (item.type) {
+          const t = document.createElement('span');
+          t.className = 'tag';
+          t.textContent = item.type;
+          meta.appendChild(t);
+        }
+        if (item.status) {
+          const st = document.createElement('span');
+          st.className = 'tag' + (item.status === 'Reading' ? ' today' : '');
+          st.textContent = BOOK_STATUS_RU[item.status] || item.status;
+          meta.appendChild(st);
+        }
+        top.appendChild(meta);
+        body.appendChild(top);
+
+        const cur = Number(item.current) || 0;
+        const tot = Number(item.total) || 0;
+        const pct = tot > 0 ? Math.min(100, Math.round((cur / tot) * 100)) : 0;
+
+        const progRow = document.createElement('div');
+        progRow.className = 'media-prog-row';
+
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'step-btn';
+        minusBtn.textContent = '−';
+        minusBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bumpBookProgress(item, -1);
+        });
+
+        const track = document.createElement('div');
+        track.className = 'prog-track';
+        track.innerHTML = '<div class="prog-fill" style="width:' + pct + '%;"></div>';
+
+        const lbl = document.createElement('span');
+        lbl.style.fontSize = '10.5px';
+        lbl.style.color = 'var(--ink-muted)';
+        lbl.style.whiteSpace = 'nowrap';
+        lbl.textContent = tot > 0 ? (cur + '/' + tot) : String(cur);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'step-btn';
+        plusBtn.textContent = '+';
+        plusBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bumpBookProgress(item, 1);
+        });
+
+        progRow.appendChild(minusBtn);
+        progRow.appendChild(track);
+        progRow.appendChild(lbl);
+        progRow.appendChild(plusBtn);
+        body.appendChild(progRow);
+
+        card.appendChild(body);
+        card.addEventListener('click', () => openBookModal(item));
+        listEl.appendChild(card);
+      });
+    }
+
+    async function bumpBookProgress(item, delta) {
+      const prev = Number(item.current) || 0;
+      const tot = Number(item.total) || 0;
+      let next = Math.max(0, prev + delta);
+      if (tot > 0 && next > tot) next = tot;
+      if (next === prev) return;
+
+      item.current = next;
+      const prevStatus = item.status;
+      if (tot > 0 && next >= tot && state.booksStatuses.indexOf('Read') !== -1) {
+        item.status = 'Read';
+      }
+      saveStage3Cache();
+      renderBooksList();
+      setSyncStatus('syncing', 'Сохраняю...');
+      try {
+        await apiCall({ action: 'updateBook', id: item.id, current: next, status: item.status });
+        setSyncStatus('', 'Notion');
+      } catch (err) {
+        item.current = prev;
+        item.status = prevStatus;
+        saveStage3Cache();
+        renderBooksList();
+        setSyncStatus('error', 'Ошибка');
+        showToast('Ошибка: ' + err.message);
+      }
+    }
+
+    function openBookModal(item) {
+      const isEdit = Boolean(item);
+      state.modalBookId = isEdit ? item.id : null;
+      state.modalBookPendingCover = null;
+
+      document.getElementById('bookModalTitle').textContent = isEdit ? 'КНИГА' : 'ДОБАВИТЬ КНИГУ';
+      document.getElementById('bmDeleteBtn').classList.toggle('hidden', !isEdit);
+
+      const nLink = document.getElementById('bmNotionLink');
+      if (isEdit && item.url) { nLink.href = item.url; nLink.classList.remove('hidden'); }
+      else nLink.classList.add('hidden');
+
+      fillSelect('bmType', state.booksTypes, '—');
+      const stSel = document.getElementById('bmStatus');
+      stSel.innerHTML = '<option value="">—</option>';
+      state.booksStatuses.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = BOOK_STATUS_RU[s] ? (BOOK_STATUS_RU[s] + ' (' + s + ')') : s;
+        stSel.appendChild(opt);
+      });
+      fillSelect('bmRate', state.booksRates, 'Без оценки');
+
+      document.getElementById('bmTitle').value = isEdit ? item.title : '';
+      document.getElementById('bmAuthors').value = isEdit ? (item.authors || []).join(', ') : '';
+      document.getElementById('bmType').value = isEdit ? (item.type || '') : (state.booksTypes[0] || '');
+      document.getElementById('bmStatus').value = isEdit ? (item.status || '') : 'Want to Read';
+      document.getElementById('bmCurrent').value = isEdit ? (item.current || 0) : '';
+      document.getElementById('bmTotal').value = isEdit ? (item.total || '') : '';
+      document.getElementById('bmRate').value = isEdit ? (item.rate || '') : '';
+
+      const cPrev = document.getElementById('bmCoverPreview');
+      if (isEdit && item.cover) { cPrev.src = item.cover; cPrev.classList.remove('hidden'); }
+      else { cPrev.src = ''; cPrev.classList.add('hidden'); }
+
+      document.getElementById('bookModal').classList.add('open');
+      if (!isEdit) setTimeout(() => document.getElementById('bmTitle').focus(), 120);
+    }
+
+    function closeBookModal() {
+      document.getElementById('bookModal').classList.remove('open');
+      state.modalBookId = null;
+    }
+
+    document.getElementById('refreshBooksBtn').addEventListener('click', () => loadBooks(false));
+    document.getElementById('addBookBtn').addEventListener('click', () => openBookModal(null));
+    document.getElementById('booksSearchInput').addEventListener('input', (e) => {
+      state.booksSearch = e.target.value;
+      renderBooksList();
+    });
+    document.getElementById('closeBookModalBtn').addEventListener('click', closeBookModal);
+    document.getElementById('bookModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookModal') closeBookModal();
+    });
+
+    document.getElementById('bmCoverBtn').addEventListener('click', () => {
+      document.getElementById('bmCoverInput').value = '';
+      document.getElementById('bmCoverInput').click();
+    });
+    document.getElementById('bmCoverInput').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try {
+        const comp = await compressImageFile(f);
+        state.modalBookPendingCover = { name: comp.name, mimeType: comp.mimeType, base64: comp.base64 };
+        const cPrev = document.getElementById('bmCoverPreview');
+        cPrev.src = comp.dataUrl;
+        cPrev.classList.remove('hidden');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById('bmSaveBtn').addEventListener('click', async () => {
+      const title = document.getElementById('bmTitle').value.trim();
+      if (!title) { showToast('Введи название'); return; }
+
+      const authorsRaw = document.getElementById('bmAuthors').value;
+      const authors = authorsRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+      const payload = {
+        title,
+        authors,
+        type: document.getElementById('bmType').value,
+        status: document.getElementById('bmStatus').value,
+        current: document.getElementById('bmCurrent').value,
+        total: document.getElementById('bmTotal').value,
+        rate: document.getElementById('bmRate').value,
+        coverImage: state.modalBookPendingCover
+      };
+
+      const btn = document.getElementById('bmSaveBtn');
+      btn.disabled = true;
+      btn.textContent = payload.coverImage ? 'Загружаю обложку...' : 'Сохраняю...';
+
+      try {
+        if (state.modalBookId) {
+          const res = await apiCall(Object.assign({ action: 'updateBook', id: state.modalBookId }, payload));
+          const item = state.booksItems.find(x => x.id === state.modalBookId);
+          if (item) {
+            item.title = payload.title;
+            item.authors = payload.authors;
+            item.type = payload.type;
+            item.status = payload.status;
+            item.current = Number(payload.current) || 0;
+            item.total = Number(payload.total) || 0;
+            item.rate = payload.rate;
+            if (res && res.cover) item.cover = res.cover;
+          }
+          showToast('Сохранено в Notion');
+        } else {
+          const created = await apiCall(Object.assign({ action: 'createBook' }, payload));
+          state.booksItems.unshift(created);
+          showToast('Книга добавлена ✦');
+        }
+        saveStage3Cache();
+        closeBookModal();
+        renderBooksList();
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Сохранить';
+      }
+    });
+
+    document.getElementById('bmDeleteBtn').addEventListener('click', async () => {
+      if (!state.modalBookId) return;
+      if (!confirm('Удалить эту книгу из Notion?')) return;
+      const id = state.modalBookId;
+      try {
+        await apiCall({ action: 'deleteBook', id: id });
+        state.booksItems = state.booksItems.filter(x => x.id !== id);
+        saveStage3Cache();
+        closeBookModal();
+        renderBooksList();
+        showToast('Удалено из Notion');
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      }
+    });
+
+    // --- INFO (ИНФА) ---
+    async function loadInfo(silent) {
+      if (state.infoLoading) return;
+      state.infoLoading = true;
+      setSyncStatus('syncing', 'Инфа...');
+      renderInfoList();
+      try {
+        const data = await apiCall({ action: 'getInfo' });
+        state.infoItems = data.items || [];
+        state.infoLoaded = true;
+        saveStage3Cache();
+        setSyncStatus('', 'Notion');
+        if (!silent) showToast('Инфа обновлена');
+      } catch (err) {
+        setSyncStatus('error', 'Ошибка');
+        if (err.message === 'INVALID_PIN') showAuthScreen('Неверный пин-код');
+        else showToast('Инфа: ' + err.message);
+      } finally {
+        state.infoLoading = false;
+        renderInfoList();
+      }
+    }
+
+    function renderInfoList() {
+      const listEl = document.getElementById('infoList');
+      const emptyEl = document.getElementById('infoEmpty');
+      listEl.innerHTML = '';
+
+      if (state.infoItems.length === 0) {
+        emptyEl.classList.remove('hidden');
+        emptyEl.textContent = state.infoLoading ? 'Загрузка раздела «инфа»...' : 'Здесь пока пусто';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      state.infoItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'info-card';
+
+        const done = Number(item.doneCount) || 0;
+        const tot = Number(item.totalCount) || 0;
+        const pct = tot > 0 ? Math.min(100, Math.round((done / tot) * 100)) : 0;
+
+        const head = document.createElement('div');
+        head.className = 'info-card-head';
+        const title = document.createElement('div');
+        title.className = 'media-title';
+        title.textContent = item.title;
+        const pctBadge = document.createElement('span');
+        pctBadge.className = 'tag' + (pct >= 100 && tot > 0 ? ' today' : '');
+        pctBadge.textContent = tot > 0 ? (pct + '%') : String(done);
+        head.appendChild(title);
+        head.appendChild(pctBadge);
+        card.appendChild(head);
+
+        const progRow = document.createElement('div');
+        progRow.className = 'media-prog-row';
+
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'step-btn';
+        minusBtn.textContent = '−';
+        minusBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bumpInfoProgress(item, -1);
+        });
+
+        const track = document.createElement('div');
+        track.className = 'prog-track';
+        track.innerHTML = '<div class="prog-fill" style="width:' + pct + '%;"></div>';
+
+        const lbl = document.createElement('span');
+        lbl.style.fontSize = '10.5px';
+        lbl.style.color = 'var(--ink-muted)';
+        lbl.style.whiteSpace = 'nowrap';
+        lbl.textContent = tot > 0 ? (done + ' / ' + tot) : String(done);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'step-btn';
+        plusBtn.textContent = '+';
+        plusBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bumpInfoProgress(item, 1);
+        });
+
+        progRow.appendChild(minusBtn);
+        progRow.appendChild(track);
+        progRow.appendChild(lbl);
+        progRow.appendChild(plusBtn);
+        card.appendChild(progRow);
+
+        card.addEventListener('click', () => openInfoModal(item));
+        listEl.appendChild(card);
+      });
+    }
+
+    async function bumpInfoProgress(item, delta) {
+      const prev = Number(item.doneCount) || 0;
+      const tot = Number(item.totalCount) || 0;
+      let next = Math.max(0, prev + delta);
+      if (tot > 0 && next > tot) next = tot;
+      if (next === prev) return;
+
+      item.doneCount = next;
+      saveStage3Cache();
+      renderInfoList();
+      setSyncStatus('syncing', 'Сохраняю...');
+      try {
+        await apiCall({ action: 'updateInfo', id: item.id, doneCount: next });
+        setSyncStatus('', 'Notion');
+      } catch (err) {
+        item.doneCount = prev;
+        saveStage3Cache();
+        renderInfoList();
+        setSyncStatus('error', 'Ошибка');
+        showToast('Ошибка: ' + err.message);
+      }
+    }
+
+    function renderInfoExtractedLinks(text) {
+      const box = document.getElementById('infExtractedLinks');
+      box.innerHTML = '';
+      const matches = (text || '').match(/https?:\/\/[^\s)]+/g) || [];
+      const uniq = [];
+      matches.forEach(u => { if (uniq.indexOf(u) === -1) uniq.push(u); });
+      uniq.slice(0, 10).forEach(url => {
+        const a = document.createElement('a');
+        a.className = 'info-url-chip';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = '↗ ' + url.replace(/^https?:\/\//, '');
+        box.appendChild(a);
+      });
+    }
+
+    async function openInfoModal(item) {
+      const isEdit = Boolean(item);
+      state.modalInfoId = isEdit ? item.id : null;
+      state.modalInfoOrigText = '';
+      state.modalInfoOldTextIds = [];
+
+      document.getElementById('infoModalTitle').textContent = isEdit ? 'ИНФА' : 'НОВАЯ ПАПКА';
+      document.getElementById('infDeleteBtn').classList.toggle('hidden', !isEdit);
+
+      const nLink = document.getElementById('infNotionLink');
+      if (isEdit && item.url) { nLink.href = item.url; nLink.classList.remove('hidden'); }
+      else nLink.classList.add('hidden');
+
+      document.getElementById('infTitle').value = isEdit ? item.title : '';
+      document.getElementById('infDone').value = isEdit ? (item.doneCount || 0) : '';
+      document.getElementById('infTotal').value = isEdit ? (item.totalCount || '') : '';
+      document.getElementById('infText').value = '';
+      renderInfoExtractedLinks('');
+
+      document.getElementById('infoModal').classList.add('open');
+
+      if (isEdit) {
+        const cached = state.infoDetailsCache[item.id];
+        if (cached) {
+          state.modalInfoOrigText = cached.text || '';
+          state.modalInfoOldTextIds = (cached.editableTextIds || []).slice();
+          document.getElementById('infText').value = state.modalInfoOrigText;
+          renderInfoExtractedLinks(state.modalInfoOrigText);
+        }
+        document.getElementById('infLoading').classList.remove('hidden');
+        try {
+          const det = await apiCall({ action: 'getInfoDetails', pageId: item.id });
+          if (state.modalInfoId === item.id) {
+            state.infoDetailsCache[item.id] = det;
+            state.modalInfoOrigText = det.text || '';
+            state.modalInfoOldTextIds = (det.editableTextIds || []).slice();
+            document.getElementById('infText').value = state.modalInfoOrigText;
+            renderInfoExtractedLinks(state.modalInfoOrigText);
+          }
+        } catch (err) {
+          showToast('Заметки: ' + err.message);
+        } finally {
+          document.getElementById('infLoading').classList.add('hidden');
+        }
+      } else {
+        document.getElementById('infLoading').classList.add('hidden');
+        setTimeout(() => document.getElementById('infTitle').focus(), 120);
+      }
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.remove('open');
+      state.modalInfoId = null;
+    }
+
+    document.getElementById('refreshInfoBtn').addEventListener('click', () => loadInfo(false));
+    document.getElementById('addInfoBtn').addEventListener('click', () => openInfoModal(null));
+    document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
+    document.getElementById('infoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'infoModal') closeInfoModal();
+    });
+    document.getElementById('infText').addEventListener('input', (e) => {
+      renderInfoExtractedLinks(e.target.value);
+    });
+
+    document.getElementById('infSaveBtn').addEventListener('click', async () => {
+      const title = document.getElementById('infTitle').value.trim();
+      if (!title) { showToast('Введи название'); return; }
+
+      const doneCount = document.getElementById('infDone').value;
+      const totalCount = document.getElementById('infTotal').value;
+      const text = document.getElementById('infText').value;
+
+      const btn = document.getElementById('infSaveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Сохраняю...';
+
+      try {
+        if (state.modalInfoId) {
+          const textChanged = text.trim() !== (state.modalInfoOrigText || '').trim();
+          await apiCall({
+            action: 'updateInfo',
+            id: state.modalInfoId,
+            title, doneCount, totalCount,
+            text, textChanged,
+            oldTextBlockIds: state.modalInfoOldTextIds
+          });
+          const item = state.infoItems.find(x => x.id === state.modalInfoId);
+          if (item) {
+            item.title = title;
+            item.doneCount = Number(doneCount) || 0;
+            item.totalCount = Number(totalCount) || 0;
+          }
+          delete state.infoDetailsCache[state.modalInfoId];
+          showToast('Сохранено в Notion');
+        } else {
+          const created = await apiCall({
+            action: 'createInfo',
+            title, doneCount, totalCount, text
+          });
+          state.infoItems.unshift(created);
+          showToast('Добавлено в «инфу» ✦');
+        }
+        saveStage3Cache();
+        closeInfoModal();
+        renderInfoList();
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Сохранить';
+      }
+    });
+
+    document.getElementById('infDeleteBtn').addEventListener('click', async () => {
+      if (!state.modalInfoId) return;
+      if (!confirm('Удалить эту запись из Notion?')) return;
+      const id = state.modalInfoId;
+      try {
+        await apiCall({ action: 'deleteInfo', id: id });
+        state.infoItems = state.infoItems.filter(x => x.id !== id);
+        delete state.infoDetailsCache[id];
+        saveStage3Cache();
+        closeInfoModal();
+        renderInfoList();
+        showToast('Удалено из Notion');
+      } catch (err) {
+        showToast('Ошибка: ' + err.message);
       }
     });
 
