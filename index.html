@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Home" />
-  <link rel="apple-touch-icon" href="icon.png?v=5" />
-  <link rel="icon" href="icon.png?v=5" />
+  <link rel="apple-touch-icon" href="icon.png?v=6" />
+  <link rel="icon" href="icon.png?v=6" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -858,6 +858,86 @@
       text-overflow: ellipsis;
       transform: translate(-50%, -50%) scale(1.03);
     }
+
+    .compact-archive-btn {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      opacity: 0.72;
+    }
+    .compact-archive-btn:active {
+      background: var(--surface-soft);
+      color: var(--ink);
+      opacity: 1;
+    }
+    .compact-archive-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .themes-grid .compact-archive-btn {
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+    }
+
+    .archive-block {
+      margin-top: 12px;
+      border-style: dashed;
+      background: var(--surface-soft);
+    }
+    .archive-block .block-head {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+      cursor: pointer;
+    }
+    .archive-block.expanded .block-head {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .archive-head-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .archive-cnt {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .archive-block .compact-row {
+      background: var(--surface);
+    }
+    .archive-hint {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 6px 4px 2px;
+    }
+
 
 
     /* ---------- IDEAS GALLERY & REFS ---------- */
@@ -1899,7 +1979,7 @@
   <div id="authOverlay" class="auth-overlay">
     <div class="auth-card">
       <div class="auth-logo">
-        <img class="auth-logo-img" src="icon.png?v=5" alt="Home" data-try="0" onerror="handleIconFallback(this, true)" />
+        <img class="auth-logo-img" src="icon.png?v=6" alt="Home" data-try="0" onerror="handleIconFallback(this, true)" />
       </div>
       <h1 class="auth-title">Home · Notion</h1>
       <p class="auth-sub">Вход по пин-коду</p>
@@ -1939,7 +2019,7 @@
         <span id="bannerTitle" class="banner-title">СЕГОДНЯ</span>
         <span id="bannerSub" class="banner-sub">задачи и привычки</span>
       </div>
-      <img class="banner-logo-img" src="icon.png?v=5" alt="" data-try="0" onerror="handleIconFallback(this, false)" />
+      <img class="banner-logo-img" src="icon.png?v=6" alt="" data-try="0" onerror="handleIconFallback(this, false)" />
     </div>
 
     <!-- TAB: TODAY -->
@@ -2002,6 +2082,7 @@
 
       <div id="diaryDaysContainer" class="diary-days-list"></div>
       <div id="diaryThemesContainer" class="themes-grid hidden"></div>
+      <div id="diaryArchiveContainer"></div>
     </section>
 
     <!-- TAB: IDEAS (5 BASES + PHOTO REFS) -->
@@ -2521,7 +2602,7 @@
 
   <script>
     function handleIconFallback(img, showStar) {
-      const variants = ['icon.jpg?v=5', 'icon.jpeg?v=5', 'icon.webp?v=5', 'icon.PNG?v=5', 'icon.JPG?v=5'];
+      const variants = ['icon.jpg?v=6', 'icon.jpeg?v=6', 'icon.webp?v=6', 'icon.PNG?v=6', 'icon.JPG?v=6'];
       const step = parseInt(img.dataset.try || '0', 10);
       if (step < variants.length) {
         img.dataset.try = String(step + 1);
@@ -2566,6 +2647,8 @@
       // Local-only diary state (never touches Notion Date!)
       diaryDayMap: JSON.parse(localStorage.getItem('nc_diary_days_v1') || '{}'),
       diaryOrder: JSON.parse(localStorage.getItem('nc_diary_order_v1') || '{}'),
+      diaryArchived: JSON.parse(localStorage.getItem('nc_diary_archive_v1') || '{}'),
+      showWeekArchive: false,
       motivation: localStorage.getItem('nc_motivation_v1') || '✦ вопреки всему · ты самая-самая крутая умничка',
       modalTaskId: null,
       modalSubtasks: [],
@@ -2726,6 +2809,7 @@
     function saveLocalDiary() {
       localStorage.setItem('nc_diary_days_v1', JSON.stringify(state.diaryDayMap));
       localStorage.setItem('nc_diary_order_v1', JSON.stringify(state.diaryOrder));
+      localStorage.setItem('nc_diary_archive_v1', JSON.stringify(state.diaryArchived));
     }
 
     function saveCache() {
@@ -2992,11 +3076,11 @@
     });
 
     document.getElementById('resetDiaryDaysBtn').addEventListener('click', () => {
-      if (!confirm('Очистить раскладку задач по дням в дневнике? Дедлайны в Notion не изменятся.')) return;
+      if (!confirm('Очистить раскладку задач по дням в дневнике? Отложенные в «Архив недели» задачи останутся в архиве, а дедлайны в Notion не изменятся.')) return;
       state.diaryDayMap = {};
       saveLocalDiary();
       renderWeekTab();
-      showToast('Дневник очищен');
+      showToast('Дни недели сброшены');
     });
 
     document.getElementById('motivationBar').addEventListener('click', () => {
@@ -3431,7 +3515,7 @@
       }
     }
 
-    // ---------- WEEK TAB (LOCAL DIARY & COMPACT THEMES GALLERY) ----------
+    // ---------- WEEK TAB (LOCAL DIARY, THEMES GALLERY & WEEK ARCHIVE) ----------
     function getOrderedIds(bucketKey, taskList) {
       const saved = state.diaryOrder[bucketKey] || [];
       const map = {};
@@ -3444,6 +3528,21 @@
       return ordered;
     }
 
+    function archiveWeekTask(taskId) {
+      state.diaryArchived[taskId] = true;
+      delete state.diaryDayMap[taskId];
+      saveLocalDiary();
+      renderWeekTab();
+      showToast('Убрано в архив недели');
+    }
+
+    function unarchiveWeekTask(taskId) {
+      delete state.diaryArchived[taskId];
+      saveLocalDiary();
+      renderWeekTab();
+      showToast('Возвращено на неделю');
+    }
+
     function renderWeekTab() {
       const isDays = state.weekMode === 'days';
       document.getElementById('weekModeDays').classList.toggle('active', isDays);
@@ -3453,7 +3552,9 @@
       document.getElementById('diaryDaysContainer').classList.toggle('hidden', !isDays);
       document.getElementById('diaryThemesContainer').classList.toggle('hidden', isDays);
 
-      const activeTasks = state.tasks.filter(t => !t.done);
+      const allActive = state.tasks.filter(t => !t.done);
+      const visibleTasks = allActive.filter(t => !state.diaryArchived[t.id]);
+      const archivedTasks = getOrderedIds('week_archive', allActive.filter(t => Boolean(state.diaryArchived[t.id])));
 
       if (isDays) {
         const container = document.getElementById('diaryDaysContainer');
@@ -3468,7 +3569,7 @@
         })));
 
         buckets.forEach(b => {
-          const list = activeTasks.filter(t => (state.diaryDayMap[t.id] || 'none') === b.key);
+          const list = visibleTasks.filter(t => (state.diaryDayMap[t.id] || 'none') === b.key);
           const ordered = getOrderedIds('day_' + b.key, list);
           container.appendChild(buildCompactBlock('day', b.key, b.title, ordered, b.isToday));
         });
@@ -3477,12 +3578,62 @@
         container.innerHTML = '';
         const themeKeys = state.types.slice().concat(['']);
         themeKeys.forEach(tk => {
-          const list = activeTasks.filter(t => (t.type || '') === tk);
+          const list = visibleTasks.filter(t => (t.type || '') === tk);
           const ordered = getOrderedIds('theme_' + (tk || '__none__'), list);
           const title = tk ? tk : 'Без темы';
           container.appendChild(buildCompactBlock('theme', tk, title, ordered, false));
         });
       }
+
+      const archiveWrap = document.getElementById('diaryArchiveContainer');
+      archiveWrap.innerHTML = '';
+      archiveWrap.appendChild(buildWeekArchiveBlock(isDays ? 'day' : 'theme', archivedTasks));
+    }
+
+    function buildWeekArchiveBlock(mode, archivedTasks) {
+      const block = document.createElement('div');
+      block.className = 'drop-block archive-block' + (state.showWeekArchive ? ' expanded' : '');
+      block.dataset.dropMode = mode;
+      block.dataset.dropKey = 'archive';
+
+      const head = document.createElement('div');
+      head.className = 'block-head';
+      head.addEventListener('click', () => {
+        state.showWeekArchive = !state.showWeekArchive;
+        renderWeekTab();
+      });
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'block-title';
+      titleEl.innerHTML =
+        '<svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>' +
+        '<span>Архив недели</span>';
+
+      const metaEl = document.createElement('div');
+      metaEl.className = 'archive-head-meta';
+      metaEl.innerHTML =
+        '<span class="archive-cnt">' + archivedTasks.length + '</span>' +
+        '<span>' + (state.showWeekArchive ? '▴' : '▾') + '</span>';
+
+      head.appendChild(titleEl);
+      head.appendChild(metaEl);
+      block.appendChild(head);
+
+      if (state.showWeekArchive) {
+        const listEl = document.createElement('div');
+        listEl.className = 'compact-list';
+        if (archivedTasks.length === 0) {
+          const hint = document.createElement('div');
+          hint.className = 'archive-hint';
+          hint.textContent = 'Сюда можно отложить долгосрочные дела — перетащи за ⋮⋮ или нажми на значок архива у задачи. В «Сегодня» и Notion они не пропадут.';
+          listEl.appendChild(hint);
+        } else {
+          archivedTasks.forEach(t => listEl.appendChild(buildCompactRow(t, mode, 'archive')));
+        }
+        block.appendChild(listEl);
+      }
+
+      return block;
     }
 
     function buildCompactBlock(mode, bucketKey, title, tasks, isToday) {
@@ -3534,6 +3685,7 @@
     }
 
     function buildCompactRow(task, mode, bucketKey) {
+      const isArchivedRow = bucketKey === 'archive';
       const row = document.createElement('div');
       row.className = 'compact-row';
       row.dataset.taskId = task.id;
@@ -3559,9 +3711,29 @@
       title.textContent = task.title;
       title.addEventListener('click', () => openTaskModal(task));
 
+      const archBtn = document.createElement('button');
+      archBtn.type = 'button';
+      archBtn.className = 'compact-archive-btn';
+      if (isArchivedRow) {
+        archBtn.title = 'Вернуть на неделю';
+        archBtn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>';
+        archBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          unarchiveWeekTask(task.id);
+        });
+      } else {
+        archBtn.title = 'Убрать в архив недели';
+        archBtn.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>';
+        archBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          archiveWeekTask(task.id);
+        });
+      }
+
       row.appendChild(handle);
       row.appendChild(chk);
       row.appendChild(title);
+      row.appendChild(archBtn);
       return row;
     }
 
@@ -3627,8 +3799,12 @@
       const toKey = targetBlock.dataset.dropKey;
 
       const orderPrefix = mode === 'day' ? 'day_' : 'theme_';
-      const normFrom = orderPrefix + (fromKey || (mode === 'day' ? 'none' : '__none__'));
-      const normTo = orderPrefix + (toKey || (mode === 'day' ? 'none' : '__none__'));
+      const normFrom = fromKey === 'archive'
+        ? 'week_archive'
+        : orderPrefix + (fromKey || (mode === 'day' ? 'none' : '__none__'));
+      const normTo = toKey === 'archive'
+        ? 'week_archive'
+        : orderPrefix + (toKey || (mode === 'day' ? 'none' : '__none__'));
 
       // Remove from old bucket order
       const oldList = (state.diaryOrder[normFrom] || []).filter(id => id !== task.id);
@@ -3637,10 +3813,12 @@
       // Build current target bucket IDs
       const activeTasks = state.tasks.filter(t => !t.done);
       let destTasks;
-      if (mode === 'day') {
-        destTasks = activeTasks.filter(t => (state.diaryDayMap[t.id] || 'none') === toKey && t.id !== task.id);
+      if (toKey === 'archive') {
+        destTasks = activeTasks.filter(t => Boolean(state.diaryArchived[t.id]) && t.id !== task.id);
+      } else if (mode === 'day') {
+        destTasks = activeTasks.filter(t => !state.diaryArchived[t.id] && (state.diaryDayMap[t.id] || 'none') === toKey && t.id !== task.id);
       } else {
-        destTasks = activeTasks.filter(t => (t.type || '') === toKey && t.id !== task.id);
+        destTasks = activeTasks.filter(t => !state.diaryArchived[t.id] && (t.type || '') === toKey && t.id !== task.id);
       }
       const destIds = getOrderedIds(normTo, destTasks).map(t => t.id);
 
@@ -3651,17 +3829,35 @@
       }
       state.diaryOrder[normTo] = destIds;
 
+      // Dropped onto Week Archive (never touches Notion!)
+      if (toKey === 'archive') {
+        state.diaryArchived[task.id] = true;
+        delete state.diaryDayMap[task.id];
+        saveLocalDiary();
+        renderWeekTab();
+        if (fromKey !== 'archive') showToast('Убрано в архив недели');
+        return;
+      }
+
+      // Leaving Archive (if dragged out)
+      const wasArchived = Boolean(state.diaryArchived[task.id]);
+      if (wasArchived) {
+        delete state.diaryArchived[task.id];
+      }
+
       if (mode === 'day') {
         if (toKey === 'none') delete state.diaryDayMap[task.id];
         else state.diaryDayMap[task.id] = toKey;
         saveLocalDiary();
         renderWeekTab();
+        if (wasArchived) showToast('Возвращено на неделю');
       } else {
         const prevType = task.type;
         task.type = toKey;
         saveLocalDiary();
         saveCache();
         renderAll();
+        if (wasArchived && prevType === toKey) showToast('Возвращено на неделю');
         if (prevType !== toKey) {
           setSyncStatus('syncing', 'Тема...');
           try {
@@ -3697,6 +3893,10 @@
         opt.textContent = w.label + ' · ' + w.dayNum + ' ' + w.monthShort;
         daySel.appendChild(opt);
       });
+      const archOpt = document.createElement('option');
+      archOpt.value = 'archive';
+      archOpt.textContent = 'Архив недели (отложено)';
+      daySel.appendChild(archOpt);
     }
 
     async function openTaskModal(task, preset) {
@@ -3708,7 +3908,7 @@
       document.getElementById('tmTitle').value = isEdit ? task.title : '';
       document.getElementById('tmType').value = isEdit ? (task.type || '') : ((preset && preset.type) ? preset.type : '');
       document.getElementById('tmDiaryDay').value = isEdit
-        ? (state.diaryDayMap[task.id] || '')
+        ? (state.diaryArchived[task.id] ? 'archive' : (state.diaryDayMap[task.id] || ''))
         : ((preset && preset.diaryDay) ? preset.diaryDay : '');
       document.getElementById('tmDate').value = isEdit ? (task.date || '') : '';
       document.getElementById('tmDeleteBtn').classList.toggle('hidden', !isEdit);
@@ -3892,8 +4092,14 @@
             task.type = type;
             task.date = date;
           }
-          if (diaryDay) state.diaryDayMap[state.modalTaskId] = diaryDay;
-          else delete state.diaryDayMap[state.modalTaskId];
+          if (diaryDay === 'archive') {
+            state.diaryArchived[state.modalTaskId] = true;
+            delete state.diaryDayMap[state.modalTaskId];
+          } else {
+            delete state.diaryArchived[state.modalTaskId];
+            if (diaryDay) state.diaryDayMap[state.modalTaskId] = diaryDay;
+            else delete state.diaryDayMap[state.modalTaskId];
+          }
           showToast('Сохранено в Notion');
         } else {
           const created = await apiCall({
@@ -3906,7 +4112,8 @@
           });
           state.tasks.unshift(created);
           if (diaryDay && created && created.id) {
-            state.diaryDayMap[created.id] = diaryDay;
+            if (diaryDay === 'archive') state.diaryArchived[created.id] = true;
+            else state.diaryDayMap[created.id] = diaryDay;
           }
           showToast('Задача добавлена в Notion');
         }
@@ -3931,6 +4138,7 @@
         await apiCall({ action: 'deleteTask', id: id });
         state.tasks = state.tasks.filter(t => t.id !== id);
         delete state.diaryDayMap[id];
+        delete state.diaryArchived[id];
         saveLocalDiary();
         saveCache();
         closeTaskModal();
